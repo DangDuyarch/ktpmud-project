@@ -36,7 +36,7 @@ flowchart LR
 ## 4. Cài đặt & cách sử dụng
 **Yêu cầu:** Node.js 20 trở lên (đã chạy thử trên Node 24), npm. Không cần Docker.
 ```bash
-git clone <fork-url> && cd submissions/<slug>_<ma_lop>_n26/src
+git clone -b submit/he_thong_trao_doi_tai_lieu_hoc_tap_sinh_vien-173820_n26 https://github.com/DangDuyarch/ktpmud-project.git && cd ktpmud-project/submissions/"he_thong_trao_doi_tai_lieu_hoc_tap_sinh_vien _173820_n26"/src
 cp .env.example .env     # KHÔNG commit .env thật (Windows PowerShell: Copy-Item .env.example .env)
 npm install
 npm start                # ứng dụng chạy tại http://localhost:3000

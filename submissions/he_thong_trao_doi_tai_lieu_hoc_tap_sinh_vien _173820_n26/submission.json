@@ -1,8 +1,8 @@
 {
-  "case_study_slug": "REPLACE_VOI_SLUG_CASE_STUDY_may_day_suy_tim_hoac_alzheimer",
+  "case_study_slug": "HE_THONG_TRAO_DOI_TAI_LIEU_HOC_TAP_SINH_VIEN",
   "case_study_id": "REPLACE_VOI_MA_CS_VD_CS-2",
-  "group_code": "REPLACE_VOI_MA_NHOM_VD_nhom07",
-  "members": ["MSSV1", "MSSV2", "MSSV3"],
+  "group_code": "173820_n26",
+  "members": ["202414085", "202414349", "202414338"],
   "scenario": "khong_ap_dung",
   "submitted_at": "YYYY-MM-DD"
 }

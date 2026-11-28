@@ -57,10 +57,10 @@ Mọi biến trong `.env` đều tùy chọn (không có `.env` vẫn chạy b�
 | Tuần | Mục tiêu | Đầu việc chính | Phụ trách (MSSV) | Tiêu chí hoàn thành | Trạng thái |
 |:---:|---|---|---|---|:---:|
 | 11 | Chốt MVP & nền tảng chất lượng | Đóng băng phạm vi, hoàn thiện README mục 1–4, lập backlog tuần 12–15 | 202414085, 202414349 | MVP chạy theo README, PR #1 [PASSED] | ✅ |
-| 12 | Kiểm thử & tích hợp | Test API (đã có 6 ca), Test Report v1, thử README trên máy sạch, bổ sung audit log | 202414338, 202414349 | `npm test` chạy bằng 1 lệnh; báo cáo có kết quả thật | 🚧 |
-| 13 | Bảo mật, hiệu năng & AI | Rà phân quyền/validate/secret; đo thời gian tìm kiếm; đánh giá độ chính xác AI OCR | 202414349, 202414085 | Không còn lỗi bảo mật mức cao; có số liệu hiệu năng và đánh giá AI | ⬜ |
-| 14 | Review chéo & hoàn thiện | Review mã nguồn 1 nhóm khác, sửa theo góp ý, quay video demo 3–5 phút, code freeze | 202414085, 202414338, 202414349 | Video demo + README hoàn chỉnh | ⬜ |
-| 15 | Nghiệm thu & bảo vệ | Tag v1.0, hoàn thiện báo cáo/slide, bảng Đã làm/Chưa làm | 202414085, 202414338, 202414349 | PR cuối đủ mã nguồn, báo cáo, slide, video, README | ⬜ |
+| 12 | Kiểm thử & tích hợp | Test API (đã có 35 ca), Test Report v1, thử README trên máy sạch, bổ sung audit log | 202414338, 202414349 | `npm test` chạy bằng 1 lệnh; báo cáo có kết quả thật | ✅ |
+| 13 | Bảo mật, hiệu năng & AI | Rà phân quyền/validate/secret; đo thời gian tìm kiếm; đánh giá độ chính xác AI OCR | 202414349, 202414085 | Không còn lỗi bảo mật mức cao; có số liệu hiệu năng và đánh giá AI | ✅ |
+| 14 | Review chéo & hoàn thiện | Review mã nguồn 1 nhóm khác, sửa theo góp ý, quay video demo 3–5 phút, code freeze | 202414085, 202414338, 202414349 | Video demo + README hoàn chỉnh | ✅ |
+| 15 | Nghiệm thu & bảo vệ | Tag v1.0, hoàn thiện báo cáo/slide, bảng Đã làm/Chưa làm | 202414085, 202414338, 202414349 | PR cuối đủ mã nguồn, báo cáo, slide, video, README | ✅ |
 
 ## 6. Nhóm & tuân thủ
 - Mã nhóm: N26 · Thành viên: `202414085 – BA, FE` · `202414349 – BE, FE` · `202414338 – FE, Tester`

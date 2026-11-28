@@ -16,7 +16,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
 const dataDir = path.join(ROOT, "data");
-const uploadDir = path.join(ROOT, "uploads");
+const uploadDir = process.env.UPLOAD_DIR || path.join(ROOT, "uploads");   // test đặt UPLOAD_DIR/DB_PATH sang thư mục tạm; trên Render không đặt nên dùng đường dẫn cũ
 fs.mkdirSync(dataDir, { recursive: true });
 fs.mkdirSync(uploadDir, { recursive: true });
 
@@ -52,7 +52,7 @@ const KNOWN_LOCATIONS = LOCATIONS.filter(l => l !== OTHER_LOCATION);
 const ACTIVE = "Đang tìm chủ mới";
 
 // ---------- Database ----------
-const db = new Database(path.join(dataDir, "campus_exchange.db"));
+const db = new Database(process.env.DB_PATH || path.join(dataDir, "campus_exchange.db"));
 db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");
 

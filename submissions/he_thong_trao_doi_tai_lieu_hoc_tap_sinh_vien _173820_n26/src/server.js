@@ -388,7 +388,7 @@ function issueVerifyCode(userId, email) {
 app.post("/api/auth/register", (req, res) => {
   const name = str(req.body.name, 100), email = str(req.body.email, 255).toLowerCase(), password = String(req.body.password || "");
   const studentCode = str(req.body.student_code, 20), faculty = str(req.body.faculty, 100) || "Sinh viên";
-  if (limited("reg|" + req.ip, 20)) return res.status(429).json({ error: "Bạn thao tác quá nhiều lần, vui lòng thử lại sau." });
+  if (limited("reg|" + req.ip, Number(process.env.REG_LIMIT) || 20)) return res.status(429).json({ error: "Bạn thao tác quá nhiều lần, vui lòng thử lại sau." });
   if (name.length < 2) return res.status(400).json({ error: "Vui lòng nhập họ tên." });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: "Email không hợp lệ." });
   if (!emailAllowed(email)) return res.status(400).json({ error: `Vui lòng sử dụng địa chỉ email hợp lệ.` });

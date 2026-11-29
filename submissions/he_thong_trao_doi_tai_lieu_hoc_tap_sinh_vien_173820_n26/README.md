@@ -5,7 +5,7 @@
 - **Bài toán / người dùng đích:** Tài liệu bản cứng sau mỗi kỳ học thường bị bỏ phí, trong khi sinh viên khóa sau phải mua mới. Việc trao đổi hiện nằm rải rác trên các hội nhóm mạng xã hội nên khó tìm, tốn thời gian và dễ gặp lừa đảo. Người dùng đích gồm sinh viên cần tài liệu, sinh viên có tài liệu cần nhượng lại và quản trị viên kiểm duyệt.
 - **Tính năng chính của MVP:**
   1. Đăng ký/đăng nhập bằng email cá nhân, hồ sơ cá nhân (ẩn SĐT, đổi mật khẩu).
-  2. Đăng/sửa/ẩn/xóa tài liệu; AI nhận diện ảnh bìa để điền sẵn tên, tác giả, môn học (cần khóa Gemini).
+  2. Đăng/sửa/ẩn/xóa tài liệu; AI nhận diện ảnh bìa để điền sẵn tên, tác giả, môn học.
   3. Tìm kiếm và lọc theo môn, hình thức, tình trạng, điểm hẹn, giá; sắp xếp theo khoảng cách GPS; gợi ý tài liệu theo đề cương môn học.
   4. Yêu cầu trao đổi (chấp nhận/từ chối/hủy/hoàn tất), chat 1–1 thời gian thực (SSE), hẹn gặp, đánh giá 1–5 sao, lịch sử, thông báo.
   5. Trang quản trị: khóa/mở khóa tài khoản, gỡ/khôi phục tin, xử lý báo cáo vi phạm.

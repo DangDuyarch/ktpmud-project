@@ -66,4 +66,4 @@ Mọi biến trong `.env` đều tùy chọn (không có `.env` vẫn chạy b�
 - Mã nhóm: N26 · Thành viên: `202414085 – BA, FE` · `202414349 – BE, FE` · `202414338 – FE, Tester`
 - ✅ Zero PII/PHI: toàn bộ dữ liệu là synthetic (email dạng `*.demo@…`), không có dữ liệu thật. File `.env` thật không được commit.
 - Công cụ AI đã dùng & phạm vi: Claude (Anthropic) hỗ trợ soạn README, `.env.example`, bộ test API (`src/test/`) và báo cáo kiểm thử Tuần 12, cùng chỉnh nhỏ trong `server.js` (thêm biến `DB_PATH`, `UPLOAD_DIR` để test dùng CSDL tạm); ứng dụng gọi Google Gemini cho nhận diện ảnh bìa và trích từ khóa. Nhóm bổ sung nếu đã dùng AI cho phần mã nguồn hoặc báo cáo khác.
-- Dữ liệu lớn (>10MB): không có.
+- Dữ liệu lớn (>10MB): không có

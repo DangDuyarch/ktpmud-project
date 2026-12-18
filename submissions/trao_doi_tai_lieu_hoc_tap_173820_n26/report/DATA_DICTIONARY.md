@@ -1,4 +1,4 @@
-# 6.2.3 Từ điển dữ liệu (Data Dictionary)
+# 6.2.3 Data Dictionary
 
 Data Dictionary được xây dựng nhằm mô tả chi tiết cấu trúc dữ liệu của cơ sở dữ liệu trong hệ thống trao đổi tài liệu học tập sinh viên (**CampusShelf**). Nội dung bao gồm tên bảng, tên thuộc tính, kiểu dữ liệu, độ dài, khóa chính (PK), khóa ngoại (FK), ràng buộc và ý nghĩa của từng thuộc tính.
 
@@ -36,7 +36,7 @@ Việc xây dựng Data Dictionary giúp nhóm thống nhất cách tổ chức 
 | `condition` | `VARCHAR(20)` | | `CHECK` | Tình trạng tài liệu |
 | `status` | `VARCHAR(20)` | | `DEFAULT ACTIVE` | Trạng thái |
 
-> **Chú ý:** `BOOKS` lưu trữ thông tin định danh và mô tả chung của tài liệu, trong khi `BOOK_POSTS` lưu thông tin về việc người dùng đăng tải tài liệu đó lên hệ thống, bao gồm người đăng, mô tả bổ sung, tình trạng và trạng thái bài đăng. Việc tách hai thực thể giúp phân biệt dữ liệu tài liệu với dữ liệu phát sinh từ hoạt động đăng tin và trao đổi, tránh dư thừa dữ liệu và đạt chuẩn 3NF.
+> **Chú ý:** `BOOKS` lưu trữ thông tin định danh và mô tả chung của tài liệu, trong khi `BOOK_POSTS` lưu thông tin về việc người dùng đăng tải tài liệu đó lên hệ thống, bao gồm người đăng, mô tả bổ sung, tình trạng và trạng thái bài đăng. Tách hai thực thể giúp phân biệt dữ liệu tài liệu với dữ liệu phát sinh từ hoạt động đăng tin và trao đổi, tránh dư thừa dữ liệu và đạt chuẩn 3NF.
 
 ## 4. `EXCHANGE_REQUESTS` – Yêu cầu trao đổi
 

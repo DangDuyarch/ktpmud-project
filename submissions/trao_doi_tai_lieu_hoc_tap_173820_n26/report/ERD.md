@@ -87,5 +87,3 @@ erDiagram
         TEXT comment
     }
 ```
-
-> *Lưu ý:* Nếu muốn hiển thị kèm ảnh sơ đồ ERD gốc trong báo cáo trên GitHub, bạn có thể lưu ảnh vào thư mục `docs/images/erd.png` và thêm dòng `![Sơ đồ ERD](images/erd.png)` tại đây.

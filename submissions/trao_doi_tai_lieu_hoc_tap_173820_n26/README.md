@@ -33,25 +33,67 @@ flowchart LR
 - Ngôn ngữ/framework: Node.js ≥ 20, Express ^4.21, better-sqlite3 ^12, multer ^1.4, dotenv ^18; AI: Gemini (mặc định `gemini-3.5-flash-lite`). Test dùng bộ chạy test có sẵn của Node (`node --test`), không cần thêm thư viện.
 - Cấu trúc thư mục: `src/server.js` (API, CSDL, SSE, AI), `src/public/` (giao diện), `src/scripts/create-admin.js`, `src/test/` (test API), `src/.env.example` (mẫu biến môi trường), `report/` (báo cáo, slide, Test Report), `docs/` (tài liệu bổ sung).
 
-## 4. Cài đặt & cách sử dụng
-**Yêu cầu:** Node.js 20 trở lên (đã chạy thử trên Node 24), npm. Không cần Docker.
+## 4. Cài đặt và cách sử dụng
+
+### 4.1. Yêu cầu môi trường
+
+- Node.js 20 trở lên.
+- npm đi kèm với Node.js.
+- Không yêu cầu Docker.
+
+### 4.2. Cài đặt và khởi chạy
+
+Mở Terminal hoặc PowerShell và chạy lần lượt các lệnh:
+
 ```bash
-git clone -b submit/he_thong_trao_doi_tai_lieu_hoc_tap_sinh_vien-173820_n26 https://github.com/DangDuyarch/ktpmud-project.git && cd ktpmud-project/submissions/"he_thong_trao_doi_tai_lieu_hoc_tap_sinh_vien _173820_n26"/src
-cp .env.example .env     # KHÔNG commit .env thật (Windows PowerShell: Copy-Item .env.example .env)
+git clone -b submit/trao_doi_tai_lieu_hoc_tap-173820_n26 https://github.com/DangDuyarch/ktpmud-project.git
+cd ktpmud-project/submissions/trao_doi_tai_lieu_hoc_tap_173820_n26/src
 npm install
-npm start                # ứng dụng chạy tại http://localhost:3000
-npm test                 # chạy 6 ca test API; dùng CSDL tạm nên không đụng dữ liệu thật
+npm start
 ```
-Mọi biến trong `.env` đều tùy chọn (không có `.env` vẫn chạy bằng giá trị mặc định): `GEMINI_API_KEY` (bật AI), `AI_MODEL`, `DEMO_MODE`, `DEMO_PASSWORD`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`, `EMAIL_VERIFICATION`, `DB_PATH`, `UPLOAD_DIR`. Chi tiết xem `src/README.md` và chú thích trong `.env.example`. Không có `GEMINI_API_KEY` thì nút nhận diện ảnh bìa bị tắt, còn gợi ý theo đề cương vẫn chạy bằng so khớp từ khóa.
 
-**Dữ liệu/tài khoản mẫu (synthetic):** toàn bộ là dữ liệu giả, tự tạo khi chạy lần đầu; mật khẩu chung `demo1234` (chỉ dùng cho bản demo, đổi bằng `DEMO_PASSWORD`).
-- Sinh viên: `mau.demo@sis.hust.edu.vn`, `minhanh.demo@sis.hust.edu.vn`, `hoangnam.demo@sis.hust.edu.vn`
-- Quản trị viên: `admin@gmail.com` / `demo1234` (đổi bằng `ADMIN_EMAIL`, `ADMIN_PASSWORD`; ở chế độ production tài khoản admin không hiện trên trang đăng nhập)
+Sau khi khởi động thành công, truy cập ứng dụng tại:
 
-**Kịch bản sử dụng:**
-1. *Trao đổi trọn vẹn:* mở 2 cửa sổ (một thường, một ẩn danh), đăng nhập 2 sinh viên → A đăng tài liệu → B gửi yêu cầu → A chấp nhận → hai bên chat → đề xuất và xác nhận hẹn gặp → hoàn tất → hai bên đánh giá. Kết quả mong đợi: trạng thái cập nhật ở cả hai phía, tin chat hiện ngay không cần tải lại, điểm uy tín thay đổi, giao dịch có trong tab “Lịch sử”; B không gửi trùng được yêu cầu và không tự chấp nhận được yêu cầu của mình.
-2. *Đăng tài liệu bằng AI:* đăng nhập → Đăng tài liệu → chọn ảnh bìa → bấm “Nhận diện từ ảnh bìa” → kiểm tra/sửa → đăng. Kết quả mong đợi: form được điền sẵn tên, tác giả, môn; tin xuất hiện ở trang Khám phá và tìm thấy được bằng ô tìm kiếm (cần `GEMINI_API_KEY`; không có key thì nhập tay, tin vẫn đăng được).
-3. *Kiểm duyệt:* sinh viên báo cáo một tin → đăng nhập admin → tab Báo cáo → chọn Gỡ bài hoặc Bác bỏ. Kết quả mong đợi: tin bị ẩn khỏi trang Khám phá nếu gỡ, người báo cáo nhận thông báo kết quả; sinh viên thường không vào được chức năng quản trị (báo 403).
+[http://localhost:3000](http://localhost:3000)
+
+Để chạy kiểm thử, thực hiện:
+
+```bash
+npm test
+```
+
+Kết quả kiểm thử được hiển thị trực tiếp trong Terminal. Số lượng và phạm vi ca kiểm thử phụ thuộc vào bộ test hiện có trong mã nguồn.
+
+### 4.3. Cấu hình môi trường
+
+Ứng dụng sử dụng các biến môi trường được hỗ trợ trong mã nguồn để cấu hình những chức năng như tích hợp AI, chế độ demo, tài khoản quản trị, xác thực email và đường dẫn lưu trữ dữ liệu.
+
+Nếu dự án cung cấp tệp `.env.example`, có thể sao chép tệp này thành `.env` rồi điều chỉnh các giá trị phù hợp với môi trường chạy. Trên Windows PowerShell, sử dụng:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Không đưa tệp `.env` chứa thông tin nhạy cảm lên GitHub. Tên biến môi trường, giá trị mặc định và hướng dẫn cấu hình chi tiết được trình bày trong `src/README.md` và tệp cấu hình mẫu nếu có.
+
+### 4.4. Dữ liệu và tài khoản mẫu
+
+Nếu phiên bản triển khai có hỗ trợ dữ liệu demo, sử dụng tài khoản mẫu được mô tả trong tài liệu hướng dẫn của mã nguồn. Các tài khoản và dữ liệu mẫu chỉ phục vụ mục đích trình diễn, không sử dụng dữ liệu cá nhân hoặc thông tin đăng nhập thật.
+
+Đối với môi trường triển khai thực tế, cần thay đổi mật khẩu mặc định, cấu hình tài khoản quản trị an toàn và kiểm tra các thiết lập bảo mật trước khi đưa hệ thống vào sử dụng.
+
+### 4.5. Kịch bản sử dụng chính
+
+**Kịch bản 1 – Trao đổi tài liệu:** Đăng nhập bằng hai tài khoản sinh viên, đăng tài liệu, gửi và xử lý yêu cầu trao đổi, sử dụng chức năng nhắn tin, thống nhất lịch hẹn, hoàn tất giao dịch và đánh giá sau trao đổi.
+
+Kết quả mong đợi: trạng thái giao dịch được cập nhật theo quy trình; các bên có thể theo dõi giao dịch và lịch sử tương ứng theo chức năng được triển khai.
+
+**Kịch bản 2 – Đăng tài liệu có hỗ trợ AI:** Mở chức năng đăng tài liệu, chọn ảnh bìa và sử dụng chức năng nhận diện nếu đã cấu hình API key hợp lệ. Kiểm tra và chỉnh sửa thông tin được nhận diện trước khi đăng. Nếu chức năng AI không khả dụng, thực hiện nhập thông tin thủ công theo khả năng của phiên bản hiện tại.
+
+**Kịch bản 3 – Kiểm duyệt nội dung:** Sử dụng tài khoản có quyền quản trị để xem xét báo cáo, xử lý nội dung theo các lựa chọn được hệ thống hỗ trợ và kiểm tra kết quả hiển thị. Đồng thời, kiểm tra việc tài khoản sinh viên thông thường bị từ chối khi truy cập chức năng chỉ dành cho quản trị viên.
+
+Các kịch bản trên mô tả quy trình sử dụng dự kiến; kết quả cụ thể cần được xác nhận bằng cách chạy ứng dụng và kiểm thử trên phiên bản mã nguồn được nộp.
+
 
 ## 5. Hướng phát triển Tuần 11–15
 | Tuần | Mục tiêu | Đầu việc chính | Phụ trách (MSSV) | Tiêu chí hoàn thành | Trạng thái |

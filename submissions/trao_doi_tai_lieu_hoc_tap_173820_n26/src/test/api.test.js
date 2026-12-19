@@ -1,5 +1,5 @@
 // Chạy: npm test   (Node >= 20, không cần cài thêm thư viện)
-// Test khởi động server thật ở cổng riêng, dùng CSDL + thư mục ảnh tạm nên KHÔNG đụng dữ liệu thật.
+// Test khởi động server thật ở cổng riêng, dùng CSDL + thư mục ảnh tạm nên KHÔNG đụng dữ liệu thật
 const { test, before, after } = require("node:test");
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");

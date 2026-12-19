@@ -7,7 +7,7 @@
 | Mã lớp | 173820 | Nhóm | 26 |
 | Tên project | Hệ thống trao đổi tài liệu học tập sinh viên | Case study | trao_doi_tai_lieu_hoc_tap |
 | Thành viên (họ tên, MSSV) | TV1<br>TV2<br>TV3<br>(Thông tin về các thành viên có trong file CONTRIBUTIONS) | Ngày kiểm tra | 20/12/2026 |
-| Link Pull Request | [PR #86 (fossbk-spec/ktpmud-project)](https://github.com/fossbk-spec/ktpmud-project/pull/86) | Commit hash dùng để chấm |**Commit dùng để chấm:** [4e0ab68ceecb5245d59559dc41b191ab998c0840](https://github.com/DangDuyarch/ktpmud-project/commit/4e0ab68ceecb5245d59559dc41b191ab998c0840) |
+| Link Pull Request | [PR #86 (fossbk-spec/ktpmud-project)](https://github.com/fossbk-spec/ktpmud-project/pull/86) | Commit hash dùng để chấm |[4e0ab68ceecb5245d59559dc41b191ab998c0840](https://github.com/DangDuyarch/ktpmud-project/commit/4e0ab68ceecb5245d59559dc41b191ab998c0840) |
 
 ---
 

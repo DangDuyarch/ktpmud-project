@@ -9,7 +9,7 @@
   3. Tìm kiếm và lọc theo môn, hình thức, tình trạng, điểm hẹn, giá; sắp xếp theo khoảng cách GPS; gợi ý tài liệu theo đề cương môn học.
   4. Yêu cầu trao đổi (chấp nhận/từ chối/hủy/hoàn tất), chat 1–1 thời gian thực (SSE), hẹn gặp, đánh giá 1–5 sao, lịch sử, thông báo.
   5. Trang quản trị: khóa/mở khóa tài khoản, gỡ/khôi phục tin, xử lý báo cáo vi phạm.
-- **Demo:** https://ktpmud-hethongtraodoitailieusinhvienv3.onrender.com (gói miễn phí, lần mở đầu có thể chậm vài chục giây; dữ liệu có thể bị xóa khi dịch vụ khởi động lại hoặc triển khai lại)
+- **Link sản phẩm:** https://ktpmud-hethongtraodoitailieusinhvienv3.onrender.com 
 
 ## 2. Phạm vi MVP
 | Trạng thái | Nội dung |

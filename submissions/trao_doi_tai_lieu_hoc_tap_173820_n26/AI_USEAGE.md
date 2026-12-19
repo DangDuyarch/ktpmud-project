@@ -2,7 +2,7 @@
 
 **Đề tài:** Hệ thống trao đổi tài liệu học tập sinh viên (CampusShelf)  
 **Nhóm thực hiện:** Nhóm 26  
-**Thành viên:** Đặng Văn Duy, Nguyễn Hoàng Sơn, Đoàn Bá Quý  
+**Thành viên:** TV1, TV2, TV3 (Thông tin về các thành viên cụ thể đã có trong file CONTRIBUTIONS)
 
 ## 1. Quy trình kiểm soát đầu ra AI của nhóm (Human-in-the-Loop)
 
@@ -18,7 +18,7 @@ Nhóm áp dụng quy trình 3 bước đối với mọi nội dung/mã nguồn 
 ### 2.1. Khảo sát, Phân tích yêu cầu, User Stories & Kịch bản BDD
 
 * **Công cụ / Nhà cung cấp / Mô hình:** ChatGPT (OpenAI – GPT-4o), Google Gemini (Google), Claude (Anthropic).
-* **Thành viên & Thời điểm sử dụng:** Đặng Văn Duy – Tuần 1 đến Tuần 5 (khảo sát, phân tích yêu cầu, viết BDD) và Tuần 11 đến Tuần 15 (RTM, rà soát báo cáo).
+* **Thành viên & Thời điểm sử dụng:** TV1 – Tuần 1 đến Tuần 5 (khảo sát, phân tích yêu cầu, viết BDD) và Tuần 11 đến Tuần 15 (RTM, rà soát báo cáo).
 * **Nhiệm vụ được AI hỗ trợ:** Phân tích yêu cầu, rà soát câu hỏi khảo sát, chuẩn hóa User Stories (INVEST), viết nháp kịch bản BDD (Gherkin), đối chiếu ma trận truy vết (RTM) và biên tập văn bản.
 * **Mô tả prompt quan trọng:**
   * Yêu cầu rà soát bảng câu hỏi khảo sát Google Forms để tránh câu hỏi dẫn dắt, tập trung vào thói quen trao đổi giáo trình/tài liệu bản cứng của sinh viên.
@@ -30,14 +30,14 @@ Nhóm áp dụng quy trình 3 bước đối với mọi nội dung/mã nguồn 
   * *Loại bỏ:* Lược bỏ toàn bộ các kịch bản thanh toán trực tuyến/giỏ hàng/vận chuyển liên tỉnh do nằm ngoài phạm vi MVP (`Out-of-Scope`).
 * **Cách kiểm chứng:** Đối chiếu trực tiếp với kết quả khảo sát thực tế (18 phản hồi tháng 10/2026), rà soát theo tiêu chí INVEST và đọc duyệt chéo giữa 3 thành viên.
 * **Hạn chế / Lỗi AI đã phát hiện:** AI thường mặc định sinh các luồng nghiệp vụ chung chung của sàn thương mại điện tử (giỏ hàng, cổng thanh toán thẻ) nếu không ràng buộc chặt phạm vi `Out-of-Scope`.
-* **Người chịu trách nhiệm cuối cùng:** Đặng Văn Duy (BA).
+* **Người chịu trách nhiệm cuối cùng:** TV1 (BA).
 
 ---
 
 ### 2.2. Thiết kế Cơ sở dữ liệu (ERD & Data Dictionary)
 
 * **Công cụ / Nhà cung cấp / Mô hình:** Google Gemini (Google), Claude (Anthropic).
-* **Thành viên & Thời điểm sử dụng:** Nguyễn Hoàng Sơn – Tuần 4 đến Tuần 6 (và rà soát đồng bộ tài liệu vào Tuần 14–15).
+* **Thành viên & Thời điểm sử dụng:** TV2 – Tuần 4 đến Tuần 6 (và rà soát đồng bộ tài liệu vào Tuần 14–15).
 * **Nhiệm vụ được AI hỗ trợ:** Thiết kế và rà soát lược đồ CSDL, chuẩn hóa bảng biểu, chuyển đổi sang tài liệu Markdown (`Mermaid` ERD & Data Dictionary).
 * **Mô tả prompt quan trọng:**
   * Yêu cầu kiểm tra các mối quan hệ khóa chính/khóa ngoại (PK/FK) và ràng buộc giữa 8 thực thể (`USER`, `BOOKS`, `BOOK_POSTS`, `EXCHANGE_REQUESTS`, `TRANSACTIONS`, `MESSAGES`, `MEETINGS`, `REVIEWS`) để đạt chuẩn 3NF.
@@ -47,14 +47,14 @@ Nhóm áp dụng quy trình 3 bước đối với mọi nội dung/mã nguồn 
   * *Sửa đổi:* Rà soát và xóa dòng thuộc tính `status` bị lặp trong bảng `TRANSACTIONS`.
 * **Cách kiểm chứng:** Đối chiếu trực tiếp với schema SQLite thực tế đang chạy trong `src/server.js` và chạy thử các truy vấn CRUD.
 * **Hạn chế / Lỗi AI đã phát hiện:** Đôi khi AI sinh thêm các bảng/trường thuộc kiến trúc mục tiêu (PostgreSQL) chưa có trong schema SQLite MVP, cần lọc lại cho khớp mã nguồn.
-* **Người chịu trách nhiệm cuối cùng:** Nguyễn Hoàng Sơn (BE/AI/Deploy).
+* **Người chịu trách nhiệm cuối cùng:** TV2 (BE/AI/Deploy).
 
 ---
 
 ### 2.3. Lập trình Backend, Tích hợp AI & Triển khai (Deployment)
 
 * **Công cụ / Nhà cung cấp / Mô hình:** GitHub Copilot (GitHub/OpenAI), Google Gemini (Google), ChatGPT (OpenAI), Claude (Anthropic).
-* **Thành viên & Thời điểm sử dụng:** Nguyễn Hoàng Sơn – Tuần 7 đến Tuần 15.
+* **Thành viên & Thời điểm sử dụng:** TV2 – Tuần 7 đến Tuần 15.
 * **Nhiệm vụ được AI hỗ trợ:** Sinh mã khung REST API (`src/server.js`), xử lý xác thực/phân quyền (`RBAC`), tối ưu prompt cho Gemini API (OCR ảnh bìa & gợi ý đề cương) và hỗ trợ gỡ lỗi triển khai trên Render.
 * **Mô tả prompt quan trọng:**
   * Gợi ý cấu trúc route Express, kiểm soát `Rate Limiting`, xác thực `Bearer Token` và xử lý giao dịch (`transaction`) trong `better-sqlite3`.
@@ -66,14 +66,14 @@ Nhóm áp dụng quy trình 3 bước đối với mọi nội dung/mã nguồn 
   * *Loại bỏ:* Không áp dụng kiến trúc Microservices/Redis/RabbitMQ trong bản MVP để đảm bảo khả thi trong 15 tuần trên gói miễn phí Render.
 * **Cách kiểm chứng:** Chạy bộ 35 kiểm thử API tự động (`npm test` → `35/35 Pass`), đo hiệu năng P95 trên 5 endpoint và kiểm tra bảo mật cơ bản (`T01`–`T06`).
 * **Hạn chế / Lỗi AI đã phát hiện:** Một số gợi ý code ban đầu chưa xử lý trường hợp ổ đĩa tạm (ephemeral disk) và trạng thái ngủ đông (spin-down) của Render Free, cần thành viên tự phân tích và ghi nhận rõ vào hạn chế hệ thống.
-* **Người chịu trách nhiệm cuối cùng:** Nguyễn Hoàng Sơn (BE/AI/Deploy).
+* **Người chịu trách nhiệm cuối cùng:** TV2 (BE/AI/Deploy).
 
 ---
 
 ### 2.4. Thiết kế Giao diện Frontend, CSS & Dữ liệu kiểm thử mẫu
 
 * **Công cụ / Nhà cung cấp / Mô hình:** ChatGPT (OpenAI), GitHub Copilot (GitHub/OpenAI), Google Gemini (Google).
-* **Thành viên & Thời điểm sử dụng:** Đoàn Bá Quý – Tuần 4 đến Tuần 14.
+* **Thành viên & Thời điểm sử dụng:** TV3 – Tuần 4 đến Tuần 14.
 * **Nhiệm vụ được AI hỗ trợ:** Thiết kế bảng màu UI/UX, sinh mã giao diện HTML/CSS (Light/Dark mode, Responsive), viết hàm gọi `fetch()` phía client và sinh dữ liệu mẫu (synthetic data) phục vụ kiểm thử.
 * **Mô tả prompt quan trọng:**
   * Đề xuất bảng màu và bố cục CSS hiện đại cho nền tảng web sinh viên (`public/index.html`, `public/styles.css`, `public/theme.css`).
@@ -84,7 +84,7 @@ Nhóm áp dụng quy trình 3 bước đối với mọi nội dung/mã nguồn 
   * *Sửa đổi:* Sửa lỗi tràn khung giao diện trên màn hình điện thoại nhỏ, bổ sung ràng buộc kiểm tra dữ liệu rỗng phía client trước khi gửi request.
 * **Cách kiểm chứng:** Kiểm thử thủ công trên trình duyệt Desktop/Mobile và phối hợp chạy kiểm thử chéo các kịch bản người dùng.
 * **Hạn chế / Lỗi AI đã phát hiện:** Code CSS do AI sinh ban đầu bị vỡ/tràn khung trên màn hình nhỏ và thiếu validation dữ liệu rỗng ở phía client.
-* **Người chịu trách nhiệm cuối cùng:** Đoàn Bá Quý (FE/Tester).
+* **Người chịu trách nhiệm cuối cùng:** TV3 (FE/Tester).
 
 ---
 
@@ -92,9 +92,9 @@ Nhóm áp dụng quy trình 3 bước đối với mọi nội dung/mã nguồn 
 
 | Hạng mục công việc | Công cụ AI hỗ trợ | Mức độ hỗ trợ ước tính | Hình thức kiểm chứng | Người chịu trách nhiệm |
 | :--- | :--- | :---: | :--- | :--- |
-| Khảo sát, User Stories & BDD | Gemini, ChatGPT, Claude | ~30% | Đối chiếu khảo sát thực tế & tiêu chí INVEST | Đặng Văn Duy |
-| Thiết kế CSDL (ERD, Data Dictionary) | Gemini, Claude | ~25% | Đối chiếu schema thực tế & chạy truy vấn SQL | Nguyễn Hoàng Sơn |
-| Lập trình Backend & Tích hợp AI | GitHub Copilot, Gemini, Claude | ~35% | `npm test` (35/35 Pass), đo P95 & rà bảo mật | Nguyễn Hoàng Sơn |
-| Lập trình Giao diện Frontend & CSS | ChatGPT, GitHub Copilot | ~35% | Kiểm thử thủ công trên Desktop/Mobile | Đoàn Bá Quý |
-| Sinh dữ liệu mẫu & Kịch bản kiểm thử | ChatGPT, Gemini | ~40% | Thực thi kiểm thử chéo các Test Case | Đoàn Bá Quý |
+| Khảo sát, User Stories & BDD | Gemini, ChatGPT, Claude | ~30% | Đối chiếu khảo sát thực tế & tiêu chí INVEST | TV1 |
+| Thiết kế CSDL (ERD, Data Dictionary) | Gemini, Claude | ~25% | Đối chiếu schema thực tế & chạy truy vấn SQL | TV2 |
+| Lập trình Backend & Tích hợp AI | GitHub Copilot, Gemini, Claude | ~35% | `npm test` (35/35 Pass), đo P95 & rà bảo mật | TV2 |
+| Lập trình Giao diện Frontend & CSS | ChatGPT, GitHub Copilot | ~35% | Kiểm thử thủ công trên Desktop/Mobile | TV3 |
+| Sinh dữ liệu mẫu & Kịch bản kiểm thử | ChatGPT, Gemini | ~40% | Thực thi kiểm thử chéo các Test Case | TV3 |
 | Biên tập Báo cáo, Slide & `HUONG_DAN_SU_DUNG` | Gemini, ChatGPT | ~20% | Đọc duyệt chéo 3 thành viên, khớp mã nguồn | Cả nhóm |

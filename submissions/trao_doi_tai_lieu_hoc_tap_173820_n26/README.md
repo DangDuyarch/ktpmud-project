@@ -109,3 +109,11 @@ Các kịch bản trên mô tả quy trình sử dụng dự kiến; kết quả
 - ✅ Zero PII/PHI: toàn bộ dữ liệu là synthetic (email dạng `*.demo@…`), không có dữ liệu thật. File `.env` thật không được commit.
 - Công cụ AI đã dùng & phạm vi: Claude (Anthropic) hỗ trợ soạn README, `.env.example`, bộ test API (`src/test/`) và báo cáo kiểm thử Tuần 12, cùng chỉnh nhỏ trong `server.js` (thêm biến `DB_PATH`, `UPLOAD_DIR` để test dùng CSDL tạm); ứng dụng gọi Google Gemini cho nhận diện ảnh bìa và trích từ khóa. Nhóm bổ sung nếu đã dùng AI cho phần mã nguồn hoặc báo cáo khác.
 - Dữ liệu lớn (>10MB): không có
+## 7.Video demo hệ thống trao đổi tài liệu học tập sinh viên
+
+[Xem video demo](https://drive.google.com/file/d/1R6pzr778mrkBBnMoY6bxcWePOeuBnfn9/view?usp=sharing)
+
+## 8. Hướng dẫn sử dụng 
+
+[Hướng dẫn sử dụng](https://drive.google.com/file/d/1gqwihmmR8xBlouUrN7MtEB0XvYWMLMDW/view?usp=sharing)
+

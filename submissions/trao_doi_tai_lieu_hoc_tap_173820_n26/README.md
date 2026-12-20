@@ -98,14 +98,14 @@ Các kịch bản trên mô tả quy trình sử dụng dự kiến; kết quả
 ## 5. Hướng phát triển Tuần 11–15
 | Tuần | Mục tiêu | Đầu việc chính | Phụ trách (MSSV) | Tiêu chí hoàn thành | Trạng thái |
 |:---:|---|---|---|---|:---:|
-| 11 | Chốt MVP & nền tảng chất lượng | Đóng băng phạm vi, hoàn thiện README mục 1–4, lập backlog tuần 12–15 | 202414085, 202414349 | MVP chạy theo README, PR #1 [PASSED] | ✅ |
-| 12 | Kiểm thử & tích hợp | Test API (đã có 35 ca), Test Report v1, thử README trên máy sạch, bổ sung audit log | 202414338, 202414349 | `npm test` chạy bằng 1 lệnh; báo cáo có kết quả thật | ✅ |
-| 13 | Bảo mật, hiệu năng & AI | Rà phân quyền/validate/secret; đo thời gian tìm kiếm; đánh giá độ chính xác AI OCR | 202414349, 202414085 | Không còn lỗi bảo mật mức cao; có số liệu hiệu năng và đánh giá AI | ✅ |
-| 14 | Review chéo & hoàn thiện | Review mã nguồn 1 nhóm khác, sửa theo góp ý, quay video demo 3–5 phút, code freeze | 202414085, 202414338, 202414349 | Video demo + README hoàn chỉnh | ✅ |
-| 15 | Nghiệm thu & bảo vệ | Tag v1.0, hoàn thiện báo cáo/slide, bảng Đã làm/Chưa làm | 202414085, 202414338, 202414349 | PR cuối đủ mã nguồn, báo cáo, slide, video, README | ✅ |
+| 11 | Chốt MVP & nền tảng chất lượng | Đóng băng phạm vi, hoàn thiện README mục 1–4, lập backlog tuần 12–15 | 173820_n26_tv1, 173820_n26_tv2 | MVP chạy theo README, PR #1 [PASSED] | ✅ |
+| 12 | Kiểm thử & tích hợp | Test API (đã có 35 ca), Test Report v1, thử README trên máy sạch, bổ sung audit log | 173820_n26_tv3, 173820_n26_tv2 | `npm test` chạy bằng 1 lệnh; báo cáo có kết quả thật | ✅ |
+| 13 | Bảo mật, hiệu năng & AI | Rà phân quyền/validate/secret; đo thời gian tìm kiếm; đánh giá độ chính xác AI OCR | 173820_n26_tv2, 173820_n26_tv1 | Không còn lỗi bảo mật mức cao; có số liệu hiệu năng và đánh giá AI | ✅ |
+| 14 | Review chéo & hoàn thiện | Review mã nguồn 1 nhóm khác, sửa theo góp ý, quay video demo 3–5 phút, code freeze | 173820_n26_tv1, 173820_n26_tv2, 173820_n26_tv3 | Video demo + README hoàn chỉnh | ✅ |
+| 15 | Nghiệm thu & bảo vệ | Tag v1.0, hoàn thiện báo cáo/slide, bảng Đã làm/Chưa làm | 173820_n26_tv1, 173820_n26_tv2, 173820_n26_tv3 | PR cuối đủ mã nguồn, báo cáo, slide, video, README | ✅ |
 
 ## 6. Nhóm & tuân thủ
-- Mã nhóm: N26 · Thành viên: `202414085 – BA, FE` · `202414349 – BE, FE` · `202414338 – FE, Tester`
+- Mã nhóm: N26 · Thành viên: `173820_n26_tv1 – BA, FE` · `173820_n26_tv2 – BE, FE` · `173820_n26_tv3 – FE, Tester`
 - ✅ Zero PII/PHI: toàn bộ dữ liệu là synthetic (email dạng `*.demo@…`), không có dữ liệu thật. File `.env` thật không được commit.
 - Công cụ AI đã dùng & phạm vi: Claude (Anthropic) hỗ trợ soạn README, `.env.example`, bộ test API (`src/test/`) và báo cáo kiểm thử Tuần 12, cùng chỉnh nhỏ trong `server.js` (thêm biến `DB_PATH`, `UPLOAD_DIR` để test dùng CSDL tạm); ứng dụng gọi Google Gemini cho nhận diện ảnh bìa và trích từ khóa. Nhóm bổ sung nếu đã dùng AI cho phần mã nguồn hoặc báo cáo khác.
 - Dữ liệu lớn (>10MB): không có

@@ -25,7 +25,7 @@
 
 (*) Gửi email thật chưa được tích hợp — xem mục 2.
 
-## 2. Giới hạn cần nói rõ khi trình bày
+## 2. Giới hạn 
 
 - **Email xác thực:** mặc định TẮT (`EMAIL_VERIFICATION` không đặt hoặc `off`): người dùng đăng ký xong được đăng nhập luôn, nên hệ thống **không kiểm tra email có thật hay thuộc về người đăng ký**. Đây là giới hạn của bản demo. Khi cần xác thực thật, đặt `EMAIL_VERIFICATION=code` và tích hợp dịch vụ gửi mail qua API HTTPS (ví dụ Brevo, gói miễn phí 300 email/ngày) tại hàm `issueVerifyCode` trong `server.js`. Lưu ý Render bản miễn phí chặn cổng SMTP (25/465/587), nên không dùng được Gmail SMTP.
 - **Lưu trữ trên Render miễn phí:** ổ đĩa của dịch vụ miễn phí là tạm thời nên CSDL SQLite và ảnh tải lên có thể mất khi dịch vụ khởi động lại hoặc triển khai lại. Tài khoản mẫu và dữ liệu mẫu luôn được tạo lại khi khởi động, còn tài khoản do người dùng đăng ký thì không. Muốn giữ dữ liệu lâu dài cần ổ đĩa bền vững (trả phí) hoặc cơ sở dữ liệu ngoài.
@@ -54,8 +54,7 @@ Biến môi trường (tùy chọn):
 | `DEMO_MODE` | `false` để ẩn mã xác thực và danh sách tài khoản demo (kể cả admin) | `true` (trừ khi `NODE_ENV=production`) |
 | `EMAIL_VERIFICATION` | `code` để bắt buộc xác thực email bằng mã 6 số; mặc định `off` (đăng ký xong dùng ngay) | `off` |
 | `SHOW_DEMO_ACCOUNTS` | `true` để hiện nút điền nhanh tài khoản sinh viên mẫu ở production (không liệt kê admin) | `false` |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` / `ADMIN_NAME` | Tài khoản admin tự tạo khi khởi động (chỉ tạo nếu email chưa tồn tại) | `admin@gmail.com` / `demo1234` / `Quản Trị Viên` |
-| `DEMO_PASSWORD` | Mật khẩu của các tài khoản mẫu khi tạo CSDL mới. **Nên đổi** khi triển khai công khai vì mật khẩu mặc định có trong mã nguồn | `demo1234` |
+| `DEMO_PASSWORD` | Mật khẩu của các tài khoản mẫu khi tạo CSDL mới. **Nên đổi** khi triển khai công khai vì mật khẩu mặc định có trong mã nguồn | |
 
 Ví dụ (Windows PowerShell): `$env:ANTHROPIC_API_KEY="sk-ant-..."; npm start`
 
@@ -63,17 +62,8 @@ Nếu `better-sqlite3` báo lỗi build, hãy cập nhật Node.js lên bản LT
 
 CSDL cũ (từ phiên bản demo trước) tự được nâng cấp khi khởi động, không mất dữ liệu.
 
-## 4. Tài khoản demo
 
-Mật khẩu chung: `demo1234`. Trang đăng nhập có nút điền nhanh ở chế độ demo.
-
-- `quy.demo@sis.hust.edu.vn`, `duy.demo@sis.hust.edu.vn`, `son.demo@sis.hust.edu.vn` — quản trị viên
-- **`admin@gmail.com` / `demo1234` — quản trị viên (v4, tự tạo khi khởi động nếu chưa có; đổi bằng `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`)**
-- `mau.demo@sis.hust.edu.vn`, `minhanh.demo@sis.hust.edu.vn`, `hoangnam.demo@sis.hust.edu.vn` — sinh viên
-
-Kịch bản demo gợi ý: mở 2 cửa sổ (một bình thường, một ẩn danh) đăng nhập hai tài khoản → gửi yêu cầu → chấp nhận → nhắn tin (hiện ngay) → hẹn gặp → hoàn tất → đánh giá → admin khóa/gỡ bài.
-
-## 5. Cấu trúc
+## 4. Cấu trúc
 
 ```text
 ├── server.js        # API Express + SQLite + SSE + AI

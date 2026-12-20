@@ -10,7 +10,7 @@
 
 Để có thể tiến hành đánh giá toàn diện sản phẩm của Nhóm 03, Nhóm 26 cần tiếp cận đầy đủ báo cáo cuối kỳ, tài liệu kỹ thuật đi kèm cũng như đường dẫn truy cập sản phẩm thực tế. Tuy nhiên, tại thời điểm thực hiện review, Nhóm 26 chưa nhận được thông tin về link sản phẩm cũng như bản báo cáo cuối kỳ của Nhóm 03.
 
-Do đó, toàn bộ nhận xét dưới đây được Nhóm 26 tổng hợp và đánh giá khách quan dựa trên **bản báo cáo tiến độ và slide thuyết trình gần nhất** mà Nhóm 03 đã nộp (bản báo cáo tuần 06).
+Do đó, toàn bộ nhận xét dưới đây được Nhóm 26 tổng hợp và đánh giá khách quan dựa trên bản báo cáo tiến độ và slide thuyết trình gần nhất mà Nhóm 03 đã nộp (bản báo cáo tuần 06).
 
 ---
 

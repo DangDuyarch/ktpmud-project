@@ -4,13 +4,13 @@ Repo công khai nên thành viên được ghi bằng mã `TV1–TV3` và tài k
 
 | Mã | GitHub | Vai trò chính |
 |---|---|---|
-| TV1 | [`DangDuyarch`](https://github.com/DangDuyarch) | Phân tích nghiệp vụ (BA), khảo sát, SRS/BDD/RTM, Hướng dẫn sử dụng, biên tập báo cáo & slide, tổng hợp nộp PR |
-| TV2 | [`nguyenhoangsonc2-afk`](https://github.com/nguyenhoangsonc2-afk) | Backend (`server.js`), thiết kế CSDL & API, tích hợp Gemini API, bảo mật BE, triển khai Render |
-| TV3 | [`dbquy`](https://github.com/dbquy) | Frontend (`src/public/`), dữ liệu mẫu, kiểm thử 35 API test & giao diện, quay/dựng Video demo |
+| 173820_n26_tv1 | [`DangDuyarch`](https://github.com/DangDuyarch) | Phân tích nghiệp vụ (BA), khảo sát, SRS/BDD/RTM, Hướng dẫn sử dụng, biên tập báo cáo & slide, tổng hợp nộp PR |
+| 173820_n26_tv2 | [`nguyenhoangsonc2-afk`](https://github.com/nguyenhoangsonc2-afk) | Backend (`server.js`), thiết kế CSDL & API, tích hợp Gemini API, bảo mật BE, triển khai Render |
+| 173820_n26_tv3 | [`dbquy`](https://github.com/dbquy) | Frontend (`src/public/`), dữ liệu mẫu, kiểm thử 35 API test & giao diện, quay/dựng Video demo |
 
 ## Phân công theo giai đoạn
 
-| Giai đoạn / sản phẩm | TV1 | TV2 | TV3 |
+| Giai đoạn / sản phẩm | 173820_n26_tv1 | 173820_n26_tv2 | 173820_n26_tv3 |
 |---|---|---|---|
 | Chọn đề tài, xác định vấn đề, bảng phạm vi In/Out-of-Scope | **Chính** | Hỗ trợ | Hỗ trợ |
 | Khảo sát nhu cầu trước phát triển (23 câu hỏi, 18 phản hồi Google Forms) | **Chính** ([Form khảo sát](https://forms.gle/aS5UjpfFy19n7ef79)) | Hỗ trợ | Hỗ trợ |
@@ -30,9 +30,9 @@ Repo công khai nên thành viên được ghi bằng mã `TV1–TV3` và tài k
 
 | Mã | Tỷ lệ | Lý giải phân bổ công việc |
 |---|---|---|
-| TV1 | 33% | Phụ trách toàn bộ mảng BA & tài liệu hướng dẫn (khảo sát 2 vòng n = 18 và n = 35, SRS/BDD/RTM, sơ đồ nghiệp vụ, Hướng dẫn sử dụng PDF, biên tập báo cáo, slide & tổng hợp nộp nhánh `submit`); khối lượng công việc tài liệu lớn nhưng ít thể hiện qua số dòng code trên git |
-| TV2 | 34% | Phụ trách phần lõi kỹ thuật: thiết kế kiến trúc/CSDL (`DATA_DICTIONARY.md`), toàn bộ Backend (`server.js`), tích hợp Gemini API, triển khai Render, rà soát bảo mật & đo hiệu năng P95 |
-| TV3 | 33% | Phụ trách toàn bộ Frontend (`src/public/`), dữ liệu mẫu, xây dựng & thực thi bộ 35 test API tự động (`src/test/api.test.js`), báo cáo kiểm thử và quay dựng Video demo |
+| 173820_n26_tv1 | 33% | Phụ trách toàn bộ mảng BA & tài liệu hướng dẫn (khảo sát 2 vòng n = 18 và n = 35, SRS/BDD/RTM, sơ đồ nghiệp vụ, Hướng dẫn sử dụng PDF, biên tập báo cáo, slide & tổng hợp nộp nhánh `submit`); khối lượng công việc tài liệu lớn nhưng ít thể hiện qua số dòng code trên git |
+| 173820_n26_tv2 | 34% | Phụ trách phần lõi kỹ thuật: thiết kế kiến trúc/CSDL (`DATA_DICTIONARY.md`), toàn bộ Backend (`server.js`), tích hợp Gemini API, triển khai Render, rà soát bảo mật & đo hiệu năng P95 |
+| 173820_n26_tv3 | 33% | Phụ trách toàn bộ Frontend (`src/public/`), dữ liệu mẫu, xây dựng & thực thi bộ 35 test API tự động (`src/test/api.test.js`), báo cáo kiểm thử và quay dựng Video demo |
 
 ## Bằng chứng trên git và tài liệu (cập nhật đến 19/12/2026)
 

@@ -112,6 +112,7 @@ Các kịch bản trên mô tả quy trình sử dụng dự kiến; kết quả
 ## 7.Video demo hệ thống trao đổi tài liệu học tập sinh viên
 
 [Xem video demo](https://drive.google.com/file/d/1R6pzr778mrkBBnMoY6bxcWePOeuBnfn9/view?usp=sharing)
+- Link tài liệu chứa video: [DEMO_VIDEO.md](https://github.com/DangDuyarch/ktpmud-project/blob/submit/trao_doi_tai_lieu_hoc_tap-173820_n26/submissions/trao_doi_tai_lieu_hoc_tap_173820_n26/report/DEMO_VIDEO.md)
 
 ## 8. Hướng dẫn sử dụng 
 

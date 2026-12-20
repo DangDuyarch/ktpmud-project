@@ -8,7 +8,7 @@ Tài liệu kiến trúc tổng quan của đề tài Bài tập lớn môn Kỹ
 - **Tên hệ thống:** CampusShelf — Hệ thống trao đổi tài liệu học tập sinh viên.
 - **Đơn vị sử dụng:** Cộng đồng sinh viên Đại học Bách khoa Hà Nội.
 - **Nhóm thực hiện:** Nhóm 26 — Lớp 173820.
-- **Thành viên:** Đặng Văn Duy, Nguyễn Hoàng Sơn, Đoàn Bá Quý.
+- **Thành viên:** 173820_n26_tv1, 173820_n26_tv2, 173820_n26_tv3.
 - **Giảng viên hướng dẫn:** TS. Hoàng Quang Huy.
 
 CampusShelf được đề xuất nhằm hỗ trợ sinh viên đăng tin nhượng, mua, bán, trao đổi và tái sử dụng tài liệu học tập bản cứng. Hệ thống kết hợp tìm kiếm đa tiêu chí, lọc theo vị trí, nhắn tin hẹn gặp, đánh giá uy tín và trợ lý AI hỗ trợ trích xuất thông tin từ ảnh tài liệu.

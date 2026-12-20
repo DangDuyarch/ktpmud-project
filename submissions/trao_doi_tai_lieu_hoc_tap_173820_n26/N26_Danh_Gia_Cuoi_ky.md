@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Mã lớp | 173820 | Nhóm | 26 |
 | Tên project | Hệ thống trao đổi tài liệu học tập sinh viên | Case study | trao_doi_tai_lieu_hoc_tap |
-| Thành viên (họ tên, MSSV) | TV1<br>TV2<br>TV3<br>(Thông tin về các thành viên có trong file CONTRIBUTIONS) | Ngày kiểm tra | 20/12/2026 |
+| Thành viên | 173820_n26_tv1<br>173820_n26_tv2<br>173820_n26_tv3<br>(Thông tin về các thành viên có trong file CONTRIBUTIONS) | Ngày kiểm tra | 20/12/2026 |
 | Link Pull Request | [PR #86 (fossbk-spec/ktpmud-project)](https://github.com/fossbk-spec/ktpmud-project/pull/86) | Commit hash dùng để chấm |[4e0ab68ceecb5245d59559dc41b191ab998c0840](https://github.com/DangDuyarch/ktpmud-project/commit/4e0ab68ceecb5245d59559dc41b191ab998c0840) |
 
 ---
@@ -17,12 +17,12 @@ Nhóm 26 đã triển khai dự án theo vòng đời phát triển phần mềm
 
 | Giai đoạn | Thời gian | Đầu vào | Đầu ra (Artifact) | Người chịu trách nhiệm | Quyết định quan trọng |
 |---|---|---|---|---|---|
-| 1. Xác định vấn đề & Khảo sát | Tuần 1–3 | Thực trạng trao đổi sách cũ rời rạc trên Facebook | Phiếu khảo sát Google Forms (18 phản hồi tháng 10/2026); Bảng phạm vi In/Out-of-Scope (Mục 2.1) | TV1 (BA) | Loại trừ cổng thanh toán trung gian và vận chuyển liên tỉnh; tập trung giao dịch trực tiếp tại các Landmark trong trường |
-| 2. Phân tích & Đặc tả yêu cầu | Tuần 3–5 | Kết quả khảo sát nhu cầu sinh viên | 11 nhóm FR (FR-01–FR-11), 10 nhóm NFR (NFR-01–NFR-10), 17 User Stories & kịch bản BDD, Ma trận truy vết RTM (Bảng 5.1) | TV1 (BA) | Chuẩn hóa NFR theo ISO/IEC 25010 và truy vết 2 chiều theo ISO/IEC/IEEE 29148 |
-| 3. Thiết kế hệ thống & CSDL | Tuần 4–6 | Tài liệu SRS, User Stories | Sơ đồ phân cấp chức năng (Hình 4.1), Use Case (Hình 4.2), DFD mức 0–1 (Hình 4.3, 4.4), C4 mức C1–C2 (Hình 6.1.1, 6.1.2), ERD & Data Dictionary (8 bảng) | TV2 (BE), TV3 (FE) | Chọn kiến trúc Modular Monolith (Node.js/Express + SQLite) cho MVP thay vì Microservices để đảm bảo tiến độ 15 tuần |
-| 4. Lập trình & Tích hợp AI | Tuần 7–12 | Thiết kế CSDL, API và UI/UX | Mã nguồn server.js, public/index.html, public/app.js, styles.css, theme.css, script create-admin.js; tích hợp Gemini API (OCR & gợi ý đề cương) | TV2 (BE/AI), TV3 (FE) | Sử dụng better-sqlite3 (chế độ WAL) và SSE cho chat/thông báo realtime; tích hợp `GEMINI_API_KEY` dạng tùy chọn để có fallback thủ công |
-| 5. Kiểm thử & Bảo mật | Tuần 12–13 | Mã nguồn MVP, kịch bản BDD | Bộ 35 test API tự động (src/test/api.test.js, chạy qua npm test); Báo cáo rà soát bảo mật 6 hạng mục (T01–T06); Báo cáo đo hiệu năng P95 | TV3 (Tester), TV2 (BE) | Áp dụng giới hạn đăng nhập sai (HTTP 429), vô hiệu token sau logout/khóa tài khoản, kiểm tra 5/5 security headers |
-| 6. Triển khai & Đánh giá | Tuần 13–15 | Bản build đạt kiểm thử | Website trực tuyến trên Render (ktpmud-hethongtraodoitailieusinhvienv3.onrender.com), cấu hình UptimeRobot ping mỗi 10 phút; khảo sát 35 người dùng (29/11–09/12/2026); README.md, Báo cáo, Slide, AI_USAGE.md | Cả nhóm (TV1, TV2, TV3) | Cấu hình ping định kỳ nhằm giảm khả năng spin-down/cold start; không bảo đảm uptime 24/7 và không khắc phục rủi ro mất dữ liệu trên ephemeral disk. PostgreSQL, object storage và backup/restore là hạng mục cần xem xét ở giai đoạn tiếp theo. |
+| 1. Xác định vấn đề & Khảo sát | Tuần 1–3 | Thực trạng trao đổi sách cũ rời rạc trên Facebook | Phiếu khảo sát Google Forms (18 phản hồi tháng 10/2026); Bảng phạm vi In/Out-of-Scope (Mục 2.1) | 173820_n26_tv1 (BA) | Loại trừ cổng thanh toán trung gian và vận chuyển liên tỉnh; tập trung giao dịch trực tiếp tại các Landmark trong trường |
+| 2. Phân tích & Đặc tả yêu cầu | Tuần 3–5 | Kết quả khảo sát nhu cầu sinh viên | 11 nhóm FR (FR-01–FR-11), 10 nhóm NFR (NFR-01–NFR-10), 17 User Stories & kịch bản BDD, Ma trận truy vết RTM (Bảng 5.1) | 173820_n26_tv1 (BA) | Chuẩn hóa NFR theo ISO/IEC 25010 và truy vết 2 chiều theo ISO/IEC/IEEE 29148 |
+| 3. Thiết kế hệ thống & CSDL | Tuần 4–6 | Tài liệu SRS, User Stories | Sơ đồ phân cấp chức năng (Hình 4.1), Use Case (Hình 4.2), DFD mức 0–1 (Hình 4.3, 4.4), C4 mức C1–C2 (Hình 6.1.1, 6.1.2), ERD & Data Dictionary (8 bảng) | 173820_n26_tv2 (BE), 173820_n26_tv3 (FE) | Chọn kiến trúc Modular Monolith (Node.js/Express + SQLite) cho MVP thay vì Microservices để đảm bảo tiến độ 15 tuần |
+| 4. Lập trình & Tích hợp AI | Tuần 7–12 | Thiết kế CSDL, API và UI/UX | Mã nguồn server.js, public/index.html, public/app.js, styles.css, theme.css, script create-admin.js; tích hợp Gemini API (OCR & gợi ý đề cương) | 173820_n26_tv2 (BE/AI), 173820_n26_tv3 (FE) | Sử dụng better-sqlite3 (chế độ WAL) và SSE cho chat/thông báo realtime; tích hợp `GEMINI_API_KEY` dạng tùy chọn để có fallback thủ công |
+| 5. Kiểm thử & Bảo mật | Tuần 12–13 | Mã nguồn MVP, kịch bản BDD | Bộ 35 test API tự động (src/test/api.test.js, chạy qua npm test); Báo cáo rà soát bảo mật 6 hạng mục (T01–T06); Báo cáo đo hiệu năng P95 | 173820_n26_tv3 (Tester), 173820_n26_tv2 (BE) | Áp dụng giới hạn đăng nhập sai (HTTP 429), vô hiệu token sau logout/khóa tài khoản, kiểm tra 5/5 security headers |
+| 6. Triển khai & Đánh giá | Tuần 13–15 | Bản build đạt kiểm thử | Website trực tuyến trên Render (ktpmud-hethongtraodoitailieusinhvienv3.onrender.com), cấu hình UptimeRobot ping mỗi 10 phút; khảo sát 35 người dùng (29/11–09/12/2026); README.md, Báo cáo, Slide, AI_USAGE.md | Cả nhóm (173820_n26_tv1, 173820_n26_tv2, 173820_n26_tv3) | Cấu hình ping định kỳ nhằm giảm khả năng spin-down/cold start; không bảo đảm uptime 24/7 và không khắc phục rủi ro mất dữ liệu trên ephemeral disk. PostgreSQL, object storage và backup/restore là hạng mục cần xem xét ở giai đoạn tiếp theo. |
 
 Bằng chứng PR:
 - Sơ đồ C4 mức 1 - 2: [Commit b71e94f (DangDuyarch/ktpmud-project)](https://github.com/DangDuyarch/ktpmud-project/commit/b71e94f5965fb0d1aacd66a227ca4991e89dc393)
@@ -356,11 +356,11 @@ Bằng chứng:
   - Ưu tiên 2 (Chất lượng & AI): Xây dựng tập ảnh bìa có nhãn để đo precision/recall hoặc tỷ lệ trường trích xuất đúng; bổ sung test E2E giao diện, realtime trên hai phiên trình duyệt và load test theo kịch bản/tải mục tiêu rõ ràng.
   - Ưu tiên 3 (Mở rộng): Tích hợp gửi OTP qua email `@sis.hust.edu.vn`, bổ sung Redis Cache, RabbitMQ và phát triển Mobile App (Flutter).
 - Đóng góp & Bài học cá nhân của từng thành viên:
-  - TV1 (BA): Phụ trách khảo sát, User Stories, BDD, RTM và biên tập báo cáo.
+  - 173820_n26_tv1 (BA): Phụ trách khảo sát, User Stories, BDD, RTM và biên tập báo cáo.
     Bài học: Phải phân định rõ phạm vi In/Out-of-Scope ngay từ đầu để tránh viết kịch bản BDD lan man theo mẫu thương mại điện tử chung.
-  - TV2 (BE/AI/Deploy): Phụ trách thiết kế CSDL, server.js, tích hợp Gemini API, kiểm thử API & bảo mật, triển khai Render.
+  - 173820_n26_tv2 (BE/AI/Deploy): Phụ trách thiết kế CSDL, server.js, tích hợp Gemini API, kiểm thử API & bảo mật, triển khai Render.
     Bài học: Luôn đánh giá đặc tính hạ tầng đám mây (spin-down, ephemeral disk) từ sớm và luôn giữ sự trung thực giữa sơ đồ kiến trúc (C2) với mã nguồn đang chạy.
-  - TV3 (FE/Tester): Phụ trách giao diện public/ (HTML/CSS/JS), tạo dữ liệu mẫu và thực thi kiểm thử.
+  - 173820_n26_tv3 (FE/Tester): Phụ trách giao diện public/ (HTML/CSS/JS), tạo dữ liệu mẫu và thực thi kiểm thử.
     Bài học: Kiểm thử giao diện đa thiết bị (đặc biệt màn hình điện thoại nhỏ) và kiểm tra ràng buộc đầu vào phía client sớm sẽ giảm đáng kể lỗi UX người dùng phản ánh.
 
 Bằng chứng:

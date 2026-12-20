@@ -1,1 +1,1 @@
-
+- Slide thuyết trình: [Google Slides — Slide báo cáo Nhóm 26](https://docs.google.com/presentation/d/1uKdGcwJU2EQgGOMysI0qR6JQlDb1XfAC/edit?slide=id.h69618928b09b755f_6_0#slide=id.h69618928b09b755f_6_0)

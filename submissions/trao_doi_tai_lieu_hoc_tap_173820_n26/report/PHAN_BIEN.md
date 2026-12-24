@@ -22,20 +22,29 @@ Tại thời điểm `21:45, 20/12/2026`, Nhóm N03 chỉ có báo cáo tiến �
 * **Sơ đồ C1 và phân tích thực trạng chưa đủ:** Thiếu Gap Matrix so với hệ thống sẵn có của trường và sơ đồ C1 chưa thể hiện đầy đủ tác nhân bên ngoài (`report/ReviewCheo_N03.md`, dòng 33).
 * **Lộ trình và các mục cuối kỳ:** Timeline Slide 5 lệch mốc Sprint 1 (`dòng 31`); các yêu cầu như khung API Gateway đầy đủ, `openapi.yaml`, bộ Test Case và tỷ lệ đóng góp cuối kỳ (`dòng 32`) nằm ngoài phạm vi kỳ vọng thông thường của báo cáo Tuần 6 nên chỉ nên dùng ở mức định hướng ban đầu.
 
-### 1.3. Bài học áp dụng cho bài nộp của Nhóm N26
-Đối chiếu cùng các tiêu chí trên vào `PR #86`, nhóm ghi nhận các vấn đề cần đồng bộ:
+### 1.3. Bài học Nhóm N26 rút ra cho bài nộp của mình  
 
-1. **Đồng bộ tài liệu thiết kế và mã nguồn:** `report/C4_MODEL.md` (dòng 74–82), `report/ERD.md` (dòng 19–88) và `report/DATA_DICTIONARY.md` mô tả kiến trúc mục tiêu (ReactJS, Flutter, PostgreSQL, Redis, RabbitMQ), trong khi hệ thống chạy thực tế tại `src/server.js` (dòng 56–179) là Express + SQLite.
-2. **Bổ sung đặc tả API và schema độc lập:** `PR #86` hiện chưa có tệp `openapi.yaml` riêng (mới mô tả 4 endpoint tại `N26_Danh_Gia_Cuoi_ky.md`, dòng 191–339) và chưa tách tệp SQL/migration khỏi `src/server.js` (dòng 56–200).
-3. **Thống nhất nội dung, tên tệp và liên kết:**
-   * `README.md` dòng 17 ghi `6 ca` test trong khi dòng 102 và `src/test/api.test.js` có `35` test case.
-   * `src/README.md` (dòng 11, 32, 51–52, 59) ghi `ANTHROPIC_API_KEY` / `claude-haiku-5-5`, trong khi `src/server.js` (dòng 27–28, 878–898) dùng `GEMINI_API_KEY` / `gemini-3.5-flash-lite`.
-   * Tên tệp khai báo AI là `AI_USEAGE.md` thay vì `AI_USAGE.md`, làm hỏng liên kết tại `CONTRIBUTIONS.md` dòng 49.
-   * `N26_Danh_Gia_Cuoi_ky.md` dòng 10 hiển thị commit hash lệch với đường dẫn liên kết; dòng 145 còn cụm giữ chỗ `"vấn đề A"`, `"vấn đề B"`.
-   * `report/test_report.md` (dòng 70, 177, 214) tham chiếu `report/evidence/` nhưng thư mục chưa có trong PR; repo chưa có `.github/workflows/` cho CI.
-4. **Kiểm duyệt chéo số liệu:** `report/AI_REPORT.md` (dòng 11, 22, 49) ghi `T01–T06` là dữ liệu giả lập và `20 lượt đo/endpoint`, trong khi `N26_Danh_Gia_Cuoi_ky.md` (dòng 129–130) ghi `6/6 Đạt` và `500 lượt đo/endpoint`.
-5. **Kiểm soát thông tin định danh trên repo công khai:** Rà soát và gỡ thông tin còn sót tại `report/ARCHITECTURE.md` (dòng 12), seed data demo trong `src/server.js` (dòng 221–223, 244–246) và hạn chế để lộ tên qua tài khoản GitHub tham chiếu.
+Sau khi rà soát chéo bản báo cáo Tuần 6 của Nhóm 03, Nhóm 26 đã tự đối chiếu lại toàn bộ báo cáo, quy trình thực hiện và sản phẩm hiện có, từ đó rút ra 5 bài học trọng tâm:
 
+1. **Đặt NFR sát năng lực MVP, kèm cách đo và số liệu nhất quán**
+   * *Tồn tại:* Một số chỉ tiêu còn vượt quá phạm vi MVP (chưa có load test 500 CCU, chưa có tập ảnh chuẩn đo AI OCR) và số lượt đo hiệu năng giữa các chương chưa đồng nhất.
+   * *Bài học:* Ưu tiên các chỉ số có thể đo kiểm thực tế ngay trên MVP, nêu rõ phương pháp đo và chỉ kết luận đạt khi số liệu khớp nhau xuyên suốt báo cáo.
+
+2. **Viết BDD cụ thể điều kiện biên, bám sát hành vi thực tế của hệ thống**
+   * *Tồn tại:* Nhiều kịch bản còn mô tả chung chung (ví dụ `US-01`, tr. 16 chưa ghi rõ ràng buộc mật khẩu ≥ 8 ký tự).
+   * *Bài học:* Thể hiện rõ quy tắc kiểm tra và các trường hợp biên trong `Given–When–Then` để dễ dàng chuyển thẳng thành Test Case và tránh lệch giữa đặc tả với mã nguồn.
+
+3. **Bổ sung đặc tả chi tiết Use Case cho các luồng nghiệp vụ cốt lõi**
+   * *Tồn tại:* Mục 4.2 (tr. 28–30) mới dừng ở sơ đồ Use Case tổng quan (Hình 4.2) và mô tả ngắn, chưa có bảng đặc tả chi tiết (tiền điều kiện, hậu điều kiện, luồng chính/phụ/ngoại lệ) như điểm mạnh của Nhóm 03.
+   * *Bài học:* Cần đặc tả rõ các luồng trọng tâm (Đăng tin AI OCR, Tìm kiếm, Trao đổi & Hẹn gặp, Kiểm duyệt Admin) để đội ngũ phát triển và kiểm thử bám sát thống nhất.
+
+4. **Thống nhất một hệ mã yêu cầu và đồng bộ tài liệu với mã nguồn**
+   * *Tồn tại:* Chương 2 (tr. 10–11) đánh mã `FR-AUTH-01`, `FR-POST-01`... nhưng sang Chương 5 (tr. 34–38) lại chuyển sang `FR-01`..`FR-11`.
+   * *Bài học:* Sử dụng duy nhất một bộ mã `FR/NFR` xuyên suốt toàn chuỗi (`FR/NFR → US → UC → Bảng DB → API → Test Case`) và cập nhật tài liệu ngay mỗi khi thay đổi kiến trúc hoặc endpoint.
+
+5. **Kiểm duyệt chéo số liệu, nội dung biên tập và ẩn danh trước khi nộp PR**
+   * *Tồn tại:* Quá trình tự rà soát phát hiện một số lỗi nhỏ như bảng `TRANSACTIONS` lặp dòng `status` (tr. 49), mục sửa/xóa bài *"của chính chủ"* ghi nhầm quyền `Admin` (tr. 52), và Mục 8.2.3 (tr. 62) đề xuất *"giỏ hàng/thanh toán"* trái với `Out-of-Scope` (tr. 8).
+   * *Bài học:* Luôn đọc duyệt chéo toàn bộ tài liệu trước khi đóng băng bản nộp, phân tách rõ dữ liệu minh họa với dữ liệu đo thật, ghi nhận công bằng cả ưu điểm khi review chéo, và rà sạch thông tin định danh/mật khẩu mẫu trước khi đẩy lên repository công khai.
 ---
 
 ## 2. Đánh giá rủi ro bảo mật và AI

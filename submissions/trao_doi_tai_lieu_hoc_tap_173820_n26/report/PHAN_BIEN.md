@@ -4,22 +4,22 @@
 | :--- | :--- |
 | Đề tài | CampusShelf — Hệ thống trao đổi tài liệu học tập sinh viên (`trao_doi_tai_lieu_hoc_tap`) |
 | Lớp / Nhóm | 173820 — Nhóm N26 |
-| Pull Request | `PR #86` |
+| Pull Request | [`PR #86`](https://github.com/fossbk-spec/ktpmud-project/pull/86) |
 | Thành viên | `173820_n26_tv1`, `173820_n26_tv2`, `173820_n26_tv3` |
-| Ngày cập nhật | 22/12/2026 |
+| Ngày cập nhật | 24/12/2026 |
 
 ---
 
 ## 1. Review chéo Nhóm N03 và bài học cho Nhóm N26
 
 ### 1.1. Phạm vi review chéo
-Tại thời điểm `21:45, 20/12/2026`, Nhóm N03 chỉ có báo cáo tiến độ và slide bản Tuần 6 trên Google Drive, không có mã nguồn hoặc báo cáo cuối kỳ trên GitHub/MS Teams (`report/ReviewCheo_N03.md`, dòng 10–23). Báo cáo review chéo được thực hiện trên bộ tài liệu Tuần 6 đó và đã thông báo cho giảng viên.
+Tại thời điểm `21:45, 24/12/2026`, Nhóm N03 chỉ có báo cáo tiến độ và slide bản Tuần 6 trên Google Drive, không có mã nguồn hoặc báo cáo cuối kỳ trên GitHub/MS Teams ([`report/ReviewCheo_N03.md`](https://github.com/DangDuyarch/ktpmud-project/blob/submit/trao_doi_tai_lieu_hoc_tap-173820_n26/submissions/trao_doi_tai_lieu_hoc_tap_173820_n26/report/ReviewCheo_N03.md), dòng 10–23). Báo cáo review chéo được thực hiện trên bộ tài liệu Tuần 6 đó và đã thông báo cho giảng viên.
 
 ### 1.2. Các nhận xét áp dụng cho bản Tuần 6
-* **Thiếu thiết kế CSDL:** Mục 3.2 báo cáo và Slide 22 chỉ có tiêu đề, chưa có ERD, Data Dictionary hay SQL/DDL (`report/ReviewCheo_N03.md`, dòng 30).
-* **Mâu thuẫn mô hình C4 mức C2:** Phần thuyết minh Mục 3.1.2 chỉ mô tả *Sinh viên* và *Hệ thống* (mức C1), trong khi Hình 3.2 và Slide 21 vẽ đủ 4 khối (`report/ReviewCheo_N03.md`, dòng 36).
-* **Sai lệch truy vết RTM và User Story:** `US-02` có kịch bản Gherkin nhưng bị bỏ sót trong RTM; `FR-03` (cập nhật thông tin cá nhân) chưa khớp với `US-01` (đăng nhập) (`report/ReviewCheo_N03.md`, dòng 37).
-* **Sơ đồ C1 và phân tích thực trạng chưa đủ:** Thiếu Gap Matrix so với hệ thống sẵn có của trường và sơ đồ C1 chưa thể hiện đầy đủ tác nhân bên ngoài (`report/ReviewCheo_N03.md`, dòng 33).
+* **Thiếu thiết kế CSDL:** Mục 3.2 báo cáo và Slide 22 chỉ có tiêu đề, chưa có ERD, Data Dictionary hay SQL/DDL ([`report/ReviewCheo_N03.md`](https://github.com/DangDuyarch/ktpmud-project/blob/submit/trao_doi_tai_lieu_hoc_tap-173820_n26/submissions/trao_doi_tai_lieu_hoc_tap_173820_n26/report/ReviewCheo_N03.md), dòng 30).
+* **Mâu thuẫn mô hình C4 mức C2:** Phần thuyết minh Mục 3.1.2 chỉ mô tả *Sinh viên* và *Hệ thống* (mức C1), trong khi Hình 3.2 và Slide 21 vẽ đủ 4 khối ([`report/ReviewCheo_N03.md`](https://github.com/DangDuyarch/ktpmud-project/blob/submit/trao_doi_tai_lieu_hoc_tap-173820_n26/submissions/trao_doi_tai_lieu_hoc_tap_173820_n26/report/ReviewCheo_N03.md), dòng 36).
+* **Sai lệch truy vết RTM và User Story:** `US-02` có kịch bản Gherkin nhưng bị bỏ sót trong RTM; `FR-03` (cập nhật thông tin cá nhân) chưa khớp với `US-01` (đăng nhập) ([`report/ReviewCheo_N03.md`](https://github.com/DangDuyarch/ktpmud-project/blob/submit/trao_doi_tai_lieu_hoc_tap-173820_n26/submissions/trao_doi_tai_lieu_hoc_tap_173820_n26/report/ReviewCheo_N03.md), dòng 37).
+* **Sơ đồ C1 và phân tích thực trạng chưa đủ:** Thiếu Gap Matrix so với hệ thống sẵn có của trường và sơ đồ C1 chưa thể hiện đầy đủ tác nhân bên ngoài ([`report/ReviewCheo_N03.md`](https://github.com/DangDuyarch/ktpmud-project/blob/submit/trao_doi_tai_lieu_hoc_tap-173820_n26/submissions/trao_doi_tai_lieu_hoc_tap_173820_n26/report/ReviewCheo_N03.md), dòng 33).
 * **Lộ trình và các mục cuối kỳ:** Timeline Slide 5 lệch mốc Sprint 1 (`dòng 31`); các yêu cầu như khung API Gateway đầy đủ, `openapi.yaml`, bộ Test Case và tỷ lệ đóng góp cuối kỳ (`dòng 32`) nằm ngoài phạm vi kỳ vọng thông thường của báo cáo Tuần 6 nên chỉ nên dùng ở mức định hướng ban đầu.
 
 ### 1.3. Bài học Nhóm N26 rút ra cho bài nộp của mình  
@@ -43,7 +43,7 @@ Sau khi rà soát chéo bản báo cáo Tuần 6 của Nhóm 03, Nhóm 26 đã t
    * *Bài học:* Sử dụng duy nhất một bộ mã `FR/NFR` xuyên suốt toàn chuỗi (`FR/NFR → US → UC → Bảng DB → API → Test Case`) và cập nhật tài liệu ngay mỗi khi thay đổi kiến trúc hoặc endpoint.
 
 5. **Kiểm duyệt chéo số liệu, nội dung biên tập và ẩn danh trước khi nộp PR**
-   * *Tồn tại:* Quá trình tự rà soát phát hiện một số lỗi nhỏ như bảng `TRANSACTIONS` lặp dòng `status` (tr. 49), mục sửa/xóa bài *"của chính chủ"* ghi nhầm quyền `Admin` (tr. 52), và Mục 8.2.3 (tr. 62) đề xuất *"giỏ hàng/thanh toán"* trái với `Out-of-Scope` (tr. 8).
+   * *Tồn tại:* Quá trình tự rà soát phát hiện một số lỗi nhỏ như bảng `TRANSACTIONS` lặp dòng `status` (tr. 49), và Mục 8.2.3 (tr. 62) đề xuất *"giỏ hàng/thanh toán"* trái với `Out-of-Scope` (tr. 8).
    * *Bài học:* Luôn đọc duyệt chéo toàn bộ tài liệu trước khi đóng băng bản nộp, phân tách rõ dữ liệu minh họa với dữ liệu đo thật, ghi nhận công bằng cả ưu điểm khi review chéo, và rà sạch thông tin định danh/mật khẩu mẫu trước khi đẩy lên repository công khai.
 ---
 

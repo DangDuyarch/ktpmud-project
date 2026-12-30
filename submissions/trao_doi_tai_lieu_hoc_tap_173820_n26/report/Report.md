@@ -1,1 +1,1 @@
-- Báo cáo: [Google docs — Báo cáo Nhóm 26](https://docs.google.com/document/d/1zWE9sUFZeMwJ05wRpZLcRmN-HyowBjq9/edit)
+- Báo cáo: [Google docs — Báo cáo Nhóm 26](https://docs.google.com/document/d/1LPxqMgbG4eC52UyYwO0INUVXG87-v-sH/edit)

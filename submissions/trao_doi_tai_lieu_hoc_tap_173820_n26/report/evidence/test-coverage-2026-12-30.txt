@@ -1,0 +1,51 @@
+✔ health check (909.22ms)
+✔ đăng ký, đăng nhập, từ chối sai mật khẩu và email trùng (231.8733ms)
+✔ API cần đăng nhập trả 401 khi không có token (4.6028ms)
+✔ đăng tài liệu rồi tìm thấy; thiếu tên bị từ chối (71.9404ms)
+✔ luồng trao đổi: gửi yêu cầu → chấp nhận → hoàn tất; chặn gửi trùng và tự gửi cho mình (135.3629ms)
+✔ phân quyền: sinh viên không vào được /api/admin, admin thì vào được (114.8575ms)
+✔ từ chối và hủy yêu cầu trao đổi; không xử lý lại yêu cầu đã xử lý (142.0437ms)
+✔ chat: gửi tin, người kia đọc được, tin trống bị từ chối, người ngoài không vào được (80.2836ms)
+✔ đánh giá sao: chỉ sau khi hoàn tất, 1–5 sao, mỗi người một lần, điểm uy tín cập nhật (145.4616ms)
+✔ sửa, ẩn, xóa tài liệu: chỉ chủ bài được phép (125.1309ms)
+✔ báo cáo vi phạm: admin gỡ bài thì bài biến khỏi danh sách; không xử lý báo cáo hai lần (173.4377ms)
+✔ admin khóa tài khoản: phiên cũ bị hủy, không đăng nhập được; mở khóa thì đăng nhập lại được (179.1253ms)
+✔ giới hạn đăng nhập sai: nhiều lần sai liên tiếp thì bị chặn (429) (827.1247ms)
+✔ đăng ký: dữ liệu sai bị từ chối (tên ngắn, email sai, mật khẩu ngắn, mã SV sai) (15.3543ms)
+✔ đăng xuất: token bị hủy ngay (84.1314ms)
+✔ hồ sơ: cập nhật tên/khoa/SĐT, ẩn SĐT, từ chối dữ liệu sai (90.0575ms)
+✔ đổi mật khẩu: sai mật khẩu cũ / mật khẩu mới ngắn bị từ chối; đổi xong dùng mật khẩu mới (443.3351ms)
+✔ trang đánh giá công khai của người dùng (53.876ms)
+✔ tìm kiếm & lọc: hình thức, giá tối đa, loại, tình trạng, điểm hẹn, sắp xếp theo giá (78.9583ms)
+✔ sắp xếp theo khoảng cách GPS: có trường distance và tăng dần (57.9933ms)
+✔ đăng tài liệu: dữ liệu không hợp lệ bị từ chối (64.2811ms)
+✔ xem chi tiết & bài ẩn: người lạ không thấy, chủ bài thấy; mine=1 cần đăng nhập (116.3252ms)
+✔ admin kiểm duyệt tài liệu: gỡ, chủ bài không tự sửa được, khôi phục (66.5874ms)
+✔ nhu cầu tìm tài liệu: đăng, liệt kê, đóng; người khác không đóng hộ; có tài liệu khớp thì được báo (148.4044ms)
+✔ gửi yêu cầu: tài liệu không tồn tại (404), bị ẩn (409), trạng thái sai (400), người ngoài không xử lý được (404) (66.021ms)
+✔ hoàn tất giao dịch: tài liệu thành 'Đã trao đổi', yêu cầu của người khác tự bị đóng, không xin thêm được (114.0326ms)
+✔ số điện thoại chỉ lộ cho đối phương sau khi chấp nhận và khi không ẩn (20.5804ms)
+✔ hẹn gặp: chỉ khi đã chấp nhận, kiểm tra thời gian/địa điểm, bên kia xác nhận, hủy, người ngoài bị chặn (88.4404ms)
+✔ mở hội thoại từ tài liệu: không nhắn cho chính mình, tài liệu không có thì 404; tin chưa đọc được đếm rồi xóa khi đọc (24.7408ms)
+✔ thông báo: có thông báo khi nhận yêu cầu, 'đọc tất cả' đưa số chưa đọc về 0 (18.5978ms)
+✔ báo cáo: tài liệu không tồn tại, báo cáo chung (không gắn bài), thao tác admin không hợp lệ (61.306ms)
+✔ trang quản trị: tổng quan, danh sách người dùng, không khóa được chính mình / admin khác / người không tồn tại (92.8324ms)
+✔ gợi ý theo đề cương (không có khóa AI → so khớp từ khóa); nhận diện ảnh bìa báo chưa cấu hình (73.5412ms)
+✔ tiện ích: API không tồn tại trả 404 JSON, trang chủ phục vụ HTML, có header bảo mật (40.0165ms)
+✔ kênh SSE: token sai bị từ chối, token đúng mở được luồng sự kiện (88.8178ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5452.4383
+ℹ start of coverage report
+ℹ ----------------------------------------------------------
+ℹ file      | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------
+ℹ ----------------------------------------------------------
+ℹ all files | 100.00 |   100.00 |  100.00 | 
+ℹ ----------------------------------------------------------
+ℹ end of coverage report

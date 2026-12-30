@@ -1,0 +1,81 @@
+{
+  "project": "CampusShelf - Hệ thống trao đổi tài liệu học tập sinh viên",
+  "group": "173820_n26",
+  "format": "drawio-xml-uncompressed",
+  "combined_file": "CampusShelf_N26.xml",
+  "updated_at": "2026-12-30",
+  "diagrams": [
+    {
+      "tab": 1,
+      "id": "bfd_hinh_4_1",
+      "file": "01_so_do_phan_cap_chuc_nang.xml",
+      "title": "1. Sơ đồ phân cấp chức năng",
+      "report_ref": "Hình 4.1 (tr. 27)",
+      "slide_ref": "Slide 10",
+      "notes": "6 nhóm chức năng chính"
+    },
+    {
+      "tab": 2,
+      "id": "use_case_hinh_4_2",
+      "file": "02_use_case_diagram.xml",
+      "title": "2. Use Case Diagram",
+      "report_ref": "Hình 4.2 (tr. 29)",
+      "slide_ref": "Slide 17",
+      "notes": "2 actor (Sinh viên, Admin), include/extend và chú thích"
+    },
+    {
+      "tab": 3,
+      "id": "dfd_muc_0",
+      "file": "03_dfd_muc_0.xml",
+      "title": "3. DFD Mức 0 (Context)",
+      "report_ref": "Hình 4.3 (tr. 31)",
+      "slide_ref": "Slide 18",
+      "notes": "Đã sửa chiều mũi tên đầu vào Sinh viên -> Hệ thống"
+    },
+    {
+      "tab": 4,
+      "id": "dfd_muc_1",
+      "file": "04_dfd_muc_1.xml",
+      "title": "4. DFD Mức 1",
+      "report_ref": "Hình 4.4 (tr. 32)",
+      "slide_ref": "Slide 19",
+      "notes": "5 tiến trình, 5 kho D1-D5, module AI; đã chỉnh đường Sinh viên -> D5"
+    },
+    {
+      "tab": 5,
+      "id": "c4_level_1",
+      "file": "05_c4_level_1_context.xml",
+      "title": "5. C4 Mức 1 (Context)",
+      "report_ref": "Hình 6.1.1 (tr. 40)",
+      "slide_ref": "Slide 22",
+      "notes": "Khớp triển khai MVP trên Render"
+    },
+    {
+      "tab": 6,
+      "id": "c4_level_2",
+      "file": "06_c4_level_2_container.xml",
+      "title": "6. C4 Mức 2 (Container)",
+      "report_ref": "Hình 6.1.2 (tr. 42)",
+      "slide_ref": "Slide 23",
+      "notes": "Khớp kiến trúc Modular Monolith MVP (HTML/CSS/JS, Express, SQLite WAL, /uploads)"
+    },
+    {
+      "tab": 7,
+      "id": "erd_hinh_6_2_2",
+      "file": "07_erd.xml",
+      "title": "7. Sơ đồ ERD",
+      "report_ref": "Hình 6.2.2 (tr. 45)",
+      "slide_ref": "Slide 25",
+      "notes": "8 thực thể khái niệm; xem đối chiếu 11 bảng SQLite thực tế ở docs/xuat-sac/erd-verify.md"
+    },
+    {
+      "tab": 8,
+      "id": "c4_level_3",
+      "file": "08_c4_level_3_component.xml",
+      "title": "8. C4 Mức 3 (Component)",
+      "report_ref": "Bổ sung theo chuẩn Xuất sắc",
+      "slide_ref": "—",
+      "notes": "Phân rã chi tiết 9 component bên trong API Server (src/server.js)"
+    }
+  ]
+}

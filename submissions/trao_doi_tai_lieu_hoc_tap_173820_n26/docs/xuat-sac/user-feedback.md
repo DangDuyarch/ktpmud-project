@@ -1,0 +1,37 @@
+# Khảo sát người dùng & backlog cải tiến — CampusShelf (173820_N26)
+
+Nguồn dữ liệu đối chiếu trực tiếp từ Báo cáo PDF Chương 8 (tr. 59–62), [`../../N26_Danh_Gia_Cuoi_ky.md`](../../N26_Danh_Gia_Cuoi_ky.md) (Câu 6) và các biểu mẫu Google Forms/Sheets do Nhóm 26 thu thập.
+
+## 1. Vòng 1 — Khảo sát nhu cầu trước phát triển (10/2026, `n = 18`)
+
+- **Nguồn:** [Google Forms — Khảo sát nhu cầu](https://forms.gle/aS5UjpfFy19n7ef79) (23 câu hỏi, đa số sinh viên năm 3 ĐHBK Hà Nội).
+- **Kết quả chính:**
+  - `14 / 18` có nhu cầu sử dụng tài liệu thường xuyên hoặc một vài lần.
+  - `15 / 18` từng không tìm được tài liệu ít nhất một lần.
+  - `17 / 18` từng có tài liệu cũ còn giá trị nhưng không dùng nữa.
+  - `17 / 18` đánh giá ý tưởng tìm sinh viên đang có tài liệu là *"Rất hữu ích"* / *"Khá hữu ích"*.
+  - Tính năng được ưu tiên (chọn nhiều đáp án): tìm theo môn học (`16`), tìm theo tên sách (`10`), kết nối người cần với người có (`8`).
+- **Giới hạn mẫu:** Cỡ mẫu nhỏ (`n = 18`), thiên về sinh viên năm 3, không đại diện toàn bộ sinh viên.
+
+## 2. Vòng 2 — Khảo sát sau trải nghiệm sản phẩm (29/11–09/12/2026, `n = 35`)
+
+- **Nguồn:** [Google Forms — Phiếu trải nghiệm](https://docs.google.com/forms/d/e/1FAIpQLSfLrAmfcYKNNmQcXANU-2W21jhBe9Swbgc9HMs2S8iMhYb7Lg/viewform) · [Google Sheets — Bảng tổng hợp](https://docs.google.com/spreadsheets/d/1xAAzV5ldFnA0EEqvCRLGUhjgwFGmVk45dJ3MCOiRCP0/edit?resourcekey=&gid=700017518#gid=700017518).
+- **Chỉ số tổng quan:**
+  - Điểm hài lòng tổng thể trung bình: **`4,37 / 5`** (`5/5`: 14 người — 40,0%; `4/5`: 20 người — 57,1%; `3/5`: 1 người — 2,9%).
+  - Tốc độ tìm kiếm & xử lý AI trung bình: **`4,26 / 5`**.
+  - Độ ổn định khi thao tác liên tục trung bình: **`4,20 / 5`**.
+- **Đánh giá theo chức năng (Đạt / Cần sửa / Chưa kiểm thử):**
+  - Đăng ký tài khoản: `34 / 1 / 0` · Đăng nhập/đăng xuất: `33 / 2 / 0` · Tạo bài đăng: `33 / 1 / 1`
+  - Tải ảnh bìa: `28 / 5 / 2` · Báo cáo vi phạm: `24 / 5 / 6` · Cập nhật hồ sơ/ẩn SĐT: `27 / 3 / 5`
+  - Chỉnh sửa bài đăng: `27 / 3 / 5` · Xóa bài đăng: `28 / 1 / 6`
+- **Cảm nhận về tính năng AI (`n = 35`):**
+  - **AI OCR ảnh bìa:** `30` (85,7%) chính xác & hữu ích · `2` (5,7%) cần sửa · `0` sai lệch lớn · `3` (8,6%) chưa kiểm thử.
+  - **AI gợi ý tài liệu:** `28` (80,0%) chính xác & hữu ích · `5` (14,3%) cần sửa · `1` (2,9%) sai lệch · `1` (2,9%) chưa kiểm thử.
+- **Giới hạn diễn giải:** Đây là phản hồi tự báo cáo ẩn danh, không có dữ liệu ghép cặp trước–sau trên cùng một nhóm; con số người chọn *"có lỗi/cần sửa"* là góp ý UX cần tái hiện, không đồng nghĩa với lỗi kỹ thuật đã xác nhận. Kết quả khảo sát AI **không** thay thế benchmark định lượng trên tập ảnh chuẩn.
+
+## 3. Backlog cải tiến ưu tiên sau phản hồi
+
+1. **Ưu tiên 1:** Tối ưu trải nghiệm tải/nén ảnh bìa và thông báo trạng thái chờ khi gọi AI OCR.
+2. **Ưu tiên 2:** Tinh chỉnh CSS responsive trên màn hình điện thoại nhỏ (bảng quản trị, bộ lọc tìm kiếm).
+3. **Ưu tiên 3:** Cải thiện trải nghiệm loading khi máy chủ Render Free khởi động lại (cold start).
+4. **Lưu ý biên tập:** Mục 8.2.3 Báo cáo PDF (tr. 62) từng nhắc đề xuất *"giỏ hàng/thanh toán"* — nội dung này trái với phạm vi `Out-of-Scope` (tr. 8) nên **không** đưa vào backlog MVP.

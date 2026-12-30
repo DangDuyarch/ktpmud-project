@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-30T03:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="dfd_muc_0" name="3. DFD Mức 0 (Context)">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="740" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="v_2" value="Hệ thống website trao đổi tài liệu&lt;br/&gt;học tập sinh viên" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1f2937;strokeWidth=2;fontSize=19;fontColor=#111827;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="360" y="220" width="450" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="v_3" value="Sinh viên&lt;br/&gt;Người dùng" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1f2937;strokeWidth=2;fontSize=19;fontColor=#111827;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="70" y="500" width="210" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="v_4" value="Quản trị viên" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1f2937;strokeWidth=2;fontSize=19;fontColor=#111827;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="950" y="60" width="250" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="v_5" value="AI hỗ trợ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1f2937;strokeWidth=2;fontSize=19;fontColor=#111827;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="670" y="565" width="185" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_6" value="Kết quả tìm kiếm&lt;br/&gt;Thông tin tài liệu&lt;br/&gt;Trạng thái trao đổi&lt;br/&gt;Thông báo/Tin nhắn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1f2937;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=13;fontColor=#1f2937;labelBackgroundColor=#ffffff;fontFamily=Arial;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="v_2" target="v_3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="175" y="315"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_7" value="Thông tin tài khoản&lt;br/&gt;Thông tin tài liệu&lt;br/&gt;Yêu cầu tìm kiếm&lt;br/&gt;Yêu cầu trao đổi/tin nhắn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1f2937;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=13;fontColor=#1f2937;labelBackgroundColor=#ffffff;fontFamily=Arial;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v_3" target="v_2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="495" y="555"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_8" value="Yêu cầu quản lý / kiểm duyệt&lt;br/&gt;Báo cáo vi phạm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1f2937;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=13;fontColor=#1f2937;labelBackgroundColor=#ffffff;fontFamily=Arial;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="v_4" target="v_2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="585" y="122"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_9" value="Báo cáo thống kê, danh sách tài liệu/tài khoản&lt;br/&gt;Báo cáo vi phạm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1f2937;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=13;fontColor=#1f2937;labelBackgroundColor=#ffffff;fontFamily=Arial;exitX=1;exitY=0.72;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v_2" target="v_4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1075" y="357"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_10" value="Hình ảnh tài liệu&lt;br/&gt;Thông tin môn học" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1f2937;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=13;fontColor=#1f2937;labelBackgroundColor=#ffffff;fontFamily=Arial;exitX=0.76;exitY=1;exitDx=0;exitDy=0;entryX=0.17;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="v_2" target="v_5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_11" value="Thông tin trích xuất&lt;br/&gt;Gợi ý tài liệu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1f2937;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=13;fontColor=#1f2937;labelBackgroundColor=#ffffff;fontFamily=Arial;exitX=0.55;exitY=0;exitDx=0;exitDy=0;entryX=0.91;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="v_5" target="v_2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

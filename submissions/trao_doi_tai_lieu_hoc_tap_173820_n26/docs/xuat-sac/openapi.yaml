@@ -1,0 +1,684 @@
+openapi: 3.0.3
+info:
+  title: CampusShelf API — Hệ thống trao đổi tài liệu học tập sinh viên
+  version: "4.0.0"
+  description: |
+    Đặc tả OpenAPI 3.0.3 khớp trực tiếp với 43 route API/SSE thực tế trong
+    `submissions/trao_doi_tai_lieu_hoc_tap_173820_n26/src/server.js` (Nhóm N26, Lớp 173820).
+    Định dạng lỗi thống nhất: `{ "error": "<thông điệp tiếng Việt>" }`.
+servers:
+  - url: http://localhost:3000
+    description: Local development / test server
+  - url: https://ktpmud-hethongtraodoitailieusinhvienv3.onrender.com
+    description: Render Free deployment (có spin-down & ephemeral disk)
+
+tags:
+  - name: System
+  - name: Auth
+  - name: Profile
+  - name: Listings
+  - name: Requests
+  - name: Exchanges
+  - name: Meetings
+  - name: Chat
+  - name: Notifications
+  - name: Reviews
+  - name: Reports
+  - name: Admin
+  - name: AI
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque-sha256-session
+      description: Token ngẫu nhiên 32 byte lưu băm SHA-256 trong bảng SQLite `sessions`.
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          example: Vui lòng đăng nhập để tiếp tục.
+    OkResponse:
+      type: object
+      required: [ok]
+      properties:
+        ok:
+          type: boolean
+          example: true
+    PublicUser:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string, format: email }
+        faculty: { type: string }
+        rating: { type: number }
+        review_count: { type: integer }
+        role: { type: string, enum: [student, admin] }
+        phone: { type: string }
+        phone_hidden: { type: boolean }
+        student_code: { type: string }
+    Listing:
+      type: object
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        author: { type: string }
+        course: { type: string }
+        category:
+          type: string
+          enum: ["Giáo trình", "Sách tham khảo", "Bài giảng in", "Đề thi cũ", "Tài liệu khác"]
+        condition:
+          type: string
+          enum: ["Rất tốt", "Tốt", "Khá", "Cũ, vẫn dùng tốt"]
+        mode:
+          type: string
+          enum: ["Bán", "Trao đổi", "Tặng", "Cho mượn"]
+        price: { type: integer, minimum: 0 }
+        description: { type: string }
+        image: { type: string }
+        location: { type: string }
+        distance: { type: number, nullable: true }
+        status: { type: string }
+        user_id: { type: integer }
+  responses:
+    BadRequest:
+      description: Dữ liệu đầu vào không hợp lệ
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+    Unauthorized:
+      description: Thiếu hoặc sai token phiên
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+    Forbidden:
+      description: Không đủ quyền truy cập
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+    NotFound:
+      description: Tài nguyên không tồn tại
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+    Conflict:
+      description: Xung đột trạng thái hoặc dữ liệu trùng lặp
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+    TooManyRequests:
+      description: Vượt giới hạn tần suất (rate limit)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorResponse" }
+
+paths:
+  /api/health:
+    get:
+      tags: [System]
+      summary: Kiểm tra sức khỏe hệ thống
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  database: { type: string, example: SQLite }
+                  mode: { type: string, enum: [demo, production] }
+                  ai: { type: boolean }
+
+  /api/meta:
+    get:
+      tags: [System]
+      summary: Lấy danh mục cấu hình (modes, categories, conditions, locations, flags)
+      responses:
+        "200": { description: Metadata hệ thống }
+
+  /api/auth/demo-accounts:
+    get:
+      tags: [Auth]
+      summary: Lấy danh sách tài khoản demo (khi DEMO_MODE hoặc SHOW_DEMO_ACCOUNTS bật)
+      responses:
+        "200": { description: Danh sách tài khoản mẫu }
+
+  /api/auth/register:
+    post:
+      tags: [Auth]
+      summary: Đăng ký tài khoản mới (rate limit)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name: { type: string, minLength: 2, maxLength: 100 }
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+                faculty: { type: string }
+                student_code: { type: string }
+      responses:
+        "201": { description: Tạo tài khoản thành công }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/auth/resend:
+    post:
+      tags: [Auth]
+      summary: Gửi lại mã xác thực email (khi EMAIL_VERIFICATION=code)
+      responses:
+        "200": { description: Đã gửi lại mã }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/auth/verify:
+    post:
+      tags: [Auth]
+      summary: Xác thực email bằng mã 6 số (khi EMAIL_VERIFICATION=code)
+      responses:
+        "200": { description: Xác thực thành công }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Đăng nhập và cấp Bearer session token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        "200":
+          description: Đăng nhập thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token: { type: string }
+                  user: { $ref: "#/components/schemas/PublicUser" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/auth/logout:
+    post:
+      tags: [Auth]
+      summary: Đăng xuất và hủy token phiên hiện tại trong bảng sessions
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OkResponse" }
+
+  /api/me:
+    get:
+      tags: [Profile]
+      security: [{ bearerAuth: [] }]
+      summary: Xem hồ sơ cá nhân hiện tại
+      responses:
+        "200":
+          description: Thông tin người dùng
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PublicUser" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    patch:
+      tags: [Profile]
+      security: [{ bearerAuth: [] }]
+      summary: Cập nhật hồ sơ (tên, khoa, SĐT, phone_hidden, MSSV)
+      responses:
+        "200": { description: Cập nhật thành công }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/me/password:
+    post:
+      tags: [Profile]
+      security: [{ bearerAuth: [] }]
+      summary: Đổi mật khẩu và thu hồi các phiên đăng nhập khác
+      responses:
+        "200": { description: Đổi mật khẩu thành công }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/users/{id}/reviews:
+    get:
+      tags: [Reviews]
+      summary: Xem danh sách đánh giá công khai của một người dùng
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Danh sách đánh giá }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/listings:
+    get:
+      tags: [Listings]
+      summary: Tìm kiếm, lọc đa tiêu chí và sắp xếp tài liệu
+      parameters:
+        - { in: query, name: q, schema: { type: string } }
+        - { in: query, name: mode, schema: { type: string } }
+        - { in: query, name: course, schema: { type: string } }
+        - { in: query, name: condition, schema: { type: string } }
+        - { in: query, name: category, schema: { type: string } }
+        - { in: query, name: location, schema: { type: string } }
+        - { in: query, name: max_price, schema: { type: integer } }
+        - { in: query, name: sort, schema: { type: string, enum: [price_asc, near] } }
+        - { in: query, name: lat, schema: { type: number } }
+        - { in: query, name: lng, schema: { type: number } }
+        - { in: query, name: mine, schema: { type: string, enum: ["1"] }, description: "Yêu cầu Bearer token" }
+      responses:
+        "200":
+          description: Mảng bài đăng (chưa hỗ trợ pagination)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Listing" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      tags: [Listings]
+      security: [{ bearerAuth: [] }]
+      summary: Tạo bài đăng tài liệu mới (hỗ trợ multipart upload ảnh ≤ 5 MB hoặc JSON)
+      responses:
+        "201": { description: Đã tạo bài đăng }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/listings/{id}:
+    get:
+      tags: [Listings]
+      summary: Xem chi tiết bài đăng (bài ẩn chỉ chủ/admin xem được)
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: integer } }
+      responses:
+        "200": { description: Chi tiết bài đăng }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      tags: [Listings]
+      security: [{ bearerAuth: [] }]
+      summary: Chỉnh sửa / ẩn / hiện lại bài đăng (chỉ chủ bài)
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: integer } }
+      responses:
+        "200": { description: Đã cập nhật }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [Listings]
+      security: [{ bearerAuth: [] }]
+      summary: Xóa bài đăng (chỉ chủ bài)
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: integer } }
+      responses:
+        "200": { description: Đã xóa }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/requests:
+    get:
+      tags: [Requests]
+      summary: Liệt kê các nhu cầu tìm tài liệu đang mở
+      responses:
+        "200": { description: Danh sách nhu cầu }
+    post:
+      tags: [Requests]
+      security: [{ bearerAuth: [] }]
+      summary: Đăng nhu cầu tìm tài liệu mới
+      responses:
+        "201": { description: Đã tạo nhu cầu }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/requests/{id}:
+    patch:
+      tags: [Requests]
+      security: [{ bearerAuth: [] }]
+      summary: Đóng / cập nhật trạng thái nhu cầu tìm tài liệu (chỉ chủ nhu cầu)
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: integer } }
+      responses:
+        "200": { description: Đã cập nhật }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/exchanges:
+    post:
+      tags: [Exchanges]
+      security: [{ bearerAuth: [] }]
+      summary: Gửi yêu cầu trao đổi / nhận tài liệu
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [listing_id]
+              properties:
+                listing_id: { type: integer }
+                message: { type: string }
+      responses:
+        "201": { description: Đã gửi yêu cầu }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+    get:
+      tags: [Exchanges]
+      security: [{ bearerAuth: [] }]
+      summary: Danh sách yêu cầu trao đổi liên quan (chỉ lộ SĐT khi Đã chấp nhận/hoàn tất & phone_hidden=0)
+      responses:
+        "200": { description: Danh sách trao đổi }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/exchanges/{id}:
+    patch:
+      tags: [Exchanges]
+      security: [{ bearerAuth: [] }]
+      summary: Chuyển trạng thái yêu cầu trao đổi (chạy trong db.transaction khi hoàn tất)
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: ["Đã chấp nhận", "Đã từ chối", "Đã hoàn tất", "Đã hủy"]
+      responses:
+        "200": { description: Cập nhật trạng thái thành công }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/exchanges/{id}/meetings:
+    post:
+      tags: [Meetings]
+      security: [{ bearerAuth: [] }]
+      summary: Đề xuất lịch hẹn gặp bàn giao (sau khi yêu cầu được chấp nhận)
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: integer } }
+      responses:
+        "201": { description: Đã tạo đề xuất hẹn gặp }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/meetings/{id}:
+    patch:
+      tags: [Meetings]
+      security: [{ bearerAuth: [] }]
+      summary: Xác nhận hoặc hủy lịch hẹn (chặn người đề xuất tự xác nhận)
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: integer } }
+      responses:
+        "200": { description: Đã cập nhật lịch hẹn }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/conversations:
+    post:
+      tags: [Chat]
+      security: [{ bearerAuth: [] }]
+      summary: Mở hội thoại 1–1 từ bài đăng hoặc yêu cầu trao đổi
+      responses:
+        "200": { description: Hội thoại hiện có hoặc vừa tạo }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    get:
+      tags: [Chat]
+      security: [{ bearerAuth: [] }]
+      summary: Liệt kê các hội thoại của người dùng kèm số tin chưa đọc
+      responses:
+        "200": { description: Danh sách hội thoại }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/messages/{key}:
+    get:
+      tags: [Chat]
+      security: [{ bearerAuth: [] }]
+      summary: Đọc tin nhắn trong hội thoại và đánh dấu đã đọc
+      parameters:
+        - { in: path, name: key, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Danh sách tin nhắn }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [Chat]
+      security: [{ bearerAuth: [] }]
+      summary: Gửi tin nhắn mới và đẩy sự kiện qua SSE
+      parameters:
+        - { in: path, name: key, required: true, schema: { type: string } }
+      responses:
+        "201": { description: Đã gửi tin }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/unread:
+    get:
+      tags: [Chat]
+      security: [{ bearerAuth: [] }]
+      summary: Đếm tổng số tin nhắn và thông báo chưa đọc
+      responses:
+        "200": { description: Số lượng chưa đọc }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/notifications:
+    get:
+      tags: [Notifications]
+      security: [{ bearerAuth: [] }]
+      summary: Lấy 50 thông báo gần nhất
+      responses:
+        "200": { description: Danh sách thông báo }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/notifications/read-all:
+    post:
+      tags: [Notifications]
+      security: [{ bearerAuth: [] }]
+      summary: Đánh dấu toàn bộ thông báo là đã đọc
+      responses:
+        "200": { description: OK }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/stream:
+    get:
+      tags: [Notifications]
+      summary: Mở luồng Server-Sent Events (SSE) nhận chat & thông báo realtime
+      parameters:
+        - in: query
+          name: token
+          required: true
+          schema: { type: string }
+          description: Session token truyền qua query string (nợ kỹ thuật đã ghi nhận ở ADR-003)
+      responses:
+        "200":
+          description: Event stream (`text/event-stream`)
+          content:
+            text/event-stream:
+              schema: { type: string }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/reviews:
+    post:
+      tags: [Reviews]
+      security: [{ bearerAuth: [] }]
+      summary: Đánh giá 1–5 sao sau khi giao dịch hoàn tất (mỗi người 1 lần)
+      responses:
+        "201": { description: Đã lưu đánh giá và cập nhật điểm uy tín }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/reports:
+    post:
+      tags: [Reports]
+      security: [{ bearerAuth: [] }]
+      summary: Gửi báo cáo vi phạm (gắn bài đăng hoặc báo cáo chung)
+      responses:
+        "201": { description: Đã gửi báo cáo }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/admin/summary:
+    get:
+      tags: [Admin]
+      security: [{ bearerAuth: [] }]
+      summary: Tổng quan số liệu quản trị và danh sách báo cáo
+      responses:
+        "200": { description: Thống kê quản trị }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/admin/reports/{id}:
+    patch:
+      tags: [Admin]
+      security: [{ bearerAuth: [] }]
+      summary: Xử lý báo cáo vi phạm (gỡ bài / bác bỏ / đã xử lý)
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: integer } }
+      responses:
+        "200": { description: Đã xử lý }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/admin/users:
+    get:
+      tags: [Admin]
+      security: [{ bearerAuth: [] }]
+      summary: Danh sách toàn bộ người dùng
+      responses:
+        "200": { description: Danh sách tài khoản }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/admin/users/{id}:
+    patch:
+      tags: [Admin]
+      security: [{ bearerAuth: [] }]
+      summary: Khóa / mở khóa tài khoản (chặn tự khóa & khóa admin khác; xóa toàn bộ sessions khi khóa)
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: integer } }
+      responses:
+        "200": { description: Đã cập nhật trạng thái }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/admin/listings:
+    get:
+      tags: [Admin]
+      security: [{ bearerAuth: [] }]
+      summary: Danh sách toàn bộ bài đăng phục vụ kiểm duyệt
+      responses:
+        "200": { description: Danh sách bài đăng }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/admin/listings/{id}:
+    patch:
+      tags: [Admin]
+      security: [{ bearerAuth: [] }]
+      summary: Gỡ hoặc khôi phục bài đăng vi phạm
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: integer } }
+      responses:
+        "200": { description: Đã cập nhật trạng thái bài đăng }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/ai/extract-cover:
+    post:
+      tags: [AI]
+      security: [{ bearerAuth: [] }]
+      summary: Nhận diện thông tin ảnh bìa bằng Gemini API (≤ 5 MB, 30 lượt/giờ)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [image]
+              properties:
+                image: { type: string, format: binary }
+      responses:
+        "200": { description: JSON gồm title, author, course, category, condition }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "502": { description: Dịch vụ AI lỗi hoặc trả JSON không hợp lệ }
+        "503": { description: Chưa cấu hình GEMINI_API_KEY }
+
+  /api/ai/recommend:
+    post:
+      tags: [AI]
+      summary: Gợi ý tài liệu theo đề cương (tối đa 6.000 ký tự, 40 lượt/giờ, fallback khớp từ khóa)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string, minLength: 3, maxLength: 6000 }
+      responses:
+        "200":
+          description: Danh sách gợi ý kèm cờ `ai` (true nếu dùng Gemini, false nếu fallback)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ai: { type: boolean }
+                  keywords: { type: array, items: { type: string } }
+                  results: { type: array, items: { $ref: "#/components/schemas/Listing" } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }

@@ -115,3 +115,15 @@ Các kịch bản trên mô tả quy trình sử dụng dự kiến; kết quả
 
 [Hướng dẫn sử dụng](https://drive.google.com/file/d/1gqwihmmR8xBlouUrN7MtEB0XvYWMLMDW/view?usp=sharing)
 
+## 9. Sơ đồ, Checklist & Hồ sơ minh chứng
+
+- **Sơ đồ Draw.io (bắt buộc mức Đạt — 8 tab đánh số `1.`–`8.`, XML không nén):** [`docs/diagrams/CampusShelf_N26.xml`](docs/diagrams/CampusShelf_N26.xml) (xem chi tiết từng file lẻ tại [`docs/diagrams/README.md`](docs/diagrams/README.md))
+- **Checklist tự kiểm mức Đạt (13 mục theo thông báo 29/12/2026):** [`docs/CHECKLIST-DAT.md`](docs/CHECKLIST-DAT.md)
+- **Đối chiếu BKT1:** [`docs/BKT1-minh-chung.md`](docs/BKT1-minh-chung.md)
+- **Ma trận truy vết hợp nhất (RTM):** [`docs/RTM.md`](docs/RTM.md)
+- **Phản biện cuối kỳ (3 câu):** [`PHAN_BIEN.md`](PHAN_BIEN.md)
+- **Kiến trúc C4 (C1–C3) & 5 ADR:** [`docs/adr/README.md`](docs/adr/README.md)
+- **Hồ sơ bổ sung mức Xuất sắc (8 hạng mục + OpenAPI 3.0 + V8 Coverage thật):** [`docs/xuat-sac/README.md`](docs/xuat-sac/README.md)
+- **Bằng chứng chạy `npm test` & coverage thật (30/12/2026):** [`report/evidence/test-coverage-2026-12-30.txt`](report/evidence/test-coverage-2026-12-30.txt) · [`report/evidence/coverage-server-2026-12-30.json`](report/evidence/coverage-server-2026-12-30.json)
+
+

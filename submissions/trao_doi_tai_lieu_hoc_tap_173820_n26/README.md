@@ -66,17 +66,18 @@ npm test
 
 Kết quả kiểm thử được hiển thị trực tiếp trong Terminal. Số lượng và phạm vi ca kiểm thử phụ thuộc vào bộ test hiện có trong mã nguồn.
 
-### 4.3. Cấu hình môi trường
+### 4.4. Dữ liệu và tài khoản mẫu
 
-Ứng dụng sử dụng các biến môi trường được hỗ trợ trong mã nguồn để cấu hình những chức năng như tích hợp AI, chế độ demo, tài khoản quản trị, xác thực email và đường dẫn lưu trữ dữ liệu.
+Nếu phiên bản triển khai có hỗ trợ dữ liệu demo, sử dụng tài khoản mẫu được mô tả trong tài liệu hướng dẫn của mã nguồn. Các tài khoản và dữ liệu mẫu chỉ phục vụ mục đích trình diễn, không sử dụng dữ liệu cá nhân hoặc thông tin đăng nhập thật.
 
-Nếu dự án cung cấp tệp `.env.example`, có thể sao chép tệp này thành `.env` rồi điều chỉnh các giá trị phù hợp với môi trường chạy. Trên Windows PowerShell, sử dụng:
+| Vai trò | Email đăng nhập (dữ liệu giả) | Mật khẩu demo | Ghi chú |
+|---|---|---|---|
+| Quản trị viên (Admin) | `admin@gmail.com` | `demo1234` | Khóa/mở tài khoản, gỡ bài, xử lý báo cáo |
+| Sinh viên (Student) | `mau.demo@sis.hust.edu.vn` | *(như trên)* | Đăng bài, tìm kiếm, gửi yêu cầu, chat SSE |
+| Sinh viên 2 (Student) | `minhanh.demo@sis.hust.edu.vn` | *(như trên)* | Dùng để test luồng trao đổi 2 chiều |
 
-```powershell
-Copy-Item .env.example .env
-```
+Đối với môi trường triển khai thực tế, cần thay đổi mật khẩu mặc định, cấu hình tài khoản quản trị an toàn và kiểm tra các thiết lập bảo mật trước khi đưa hệ thống vào sử dụng.
 
-Không đưa tệp `.env` chứa thông tin nhạy cảm lên GitHub. Tên biến môi trường, giá trị mặc định và hướng dẫn cấu hình chi tiết được trình bày trong `src/README.md` và tệp cấu hình mẫu nếu có.
 
 ### 4.4. Dữ liệu và tài khoản mẫu
 

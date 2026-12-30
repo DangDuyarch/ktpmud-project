@@ -60,4 +60,4 @@ Liệt kê toàn bộ **43 API/SSE endpoint** (cùng 1 wildcard phục vụ SPA 
 | `/api/ai/ocr` | `/api/ai/extract-cover` |
 | `/api/messages/:transactionId` | `/api/conversations` + `/api/messages/:key` + `/api/stream` (SSE) |
 
-*Khuyến nghị:* Ở phiên bản tiếp theo, cập nhật lại Mục 6.3 trong báo cáo Word/PDF và xuất `openapi.yaml` khớp đúng 43 route trên.
+

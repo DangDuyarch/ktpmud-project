@@ -16,9 +16,9 @@
 ## 2. Phạm vi MVP
 | Trạng thái | Nội dung |
 |---|---|
-| ✅ Đã làm | 17 user story US-01…US-17 ở mức chạy được trên web; chat SSE; hẹn gặp; thông báo; trang admin; bộ test API tự động (6 ca, chạy bằng `npm test`); file `.env.example` |
-| 🚧 Đang làm | Mở rộng bộ test API; Test Report v1 trong `report/`; thử README trên máy sạch |
-| ⬜ Chưa làm | Gửi email xác thực thật (mặc định tắt, đăng ký xong dùng ngay); ứng dụng Flutter; mã hóa AES-256 cho SĐT; JWT/refresh token; Audit Trail/logging; load test 500 người dùng đồng thời; sao lưu/phục hồi tự động |
+| ✅ Đã làm | 17 user story US-01…US-17 ở mức chạy được trên web; chat SSE; hẹn gặp; thông báo; trang admin; bộ test API tự động (35 ca, chạy bằng `npm test`); Test Report v1 trong `report/test_report.md` (kèm log & V8 coverage tại `report/evidence/`); file `.env.example` |
+| ✅ Đã làm | Thử lại README trên máy sạch; đồng bộ số liệu hiệu năng và hoàn thiện báo cáo cuối kỳ |
+|🚧 Đang làm | Gửi email xác thực thật (mặc định tắt, đăng ký xong dùng ngay); ứng dụng Flutter; mã hóa AES-256 cho SĐT; JWT/refresh token; Audit Trail/logging; load test 500 người dùng đồng thời; sao lưu/phục hồi tự động |
 | 🚫 Ngoài phạm vi | Cổng thanh toán, vận chuyển, đọc sách điện tử/PDF bản quyền |
 
 **Lưu ý:** bản triển khai là một khối Node.js + Express + SQLite, giao diện HTML/JS thuần. Sơ đồ C4 trong báo cáo (React, Flutter, microservices, PostgreSQL, Redis, RabbitMQ) là kiến trúc đích, chưa phải phần đang chạy. Trên Render miễn phí, CSDL SQLite và ảnh tải lên có thể mất khi dịch vụ khởi động lại; muốn giữ lâu dài cần ổ đĩa bền vững (trả phí) hoặc cơ sở dữ liệu ngoài.

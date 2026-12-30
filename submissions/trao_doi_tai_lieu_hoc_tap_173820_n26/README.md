@@ -66,7 +66,7 @@ npm test
 
 Kết quả kiểm thử được hiển thị trực tiếp trong Terminal. Số lượng và phạm vi ca kiểm thử phụ thuộc vào bộ test hiện có trong mã nguồn.
 
-### 4.4. Dữ liệu và tài khoản mẫu
+### 4.3. Dữ liệu và tài khoản mẫu
 
 Nếu phiên bản triển khai có hỗ trợ dữ liệu demo, sử dụng tài khoản mẫu được mô tả trong tài liệu hướng dẫn của mã nguồn. Các tài khoản và dữ liệu mẫu chỉ phục vụ mục đích trình diễn, không sử dụng dữ liệu cá nhân hoặc thông tin đăng nhập thật.
 

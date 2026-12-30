@@ -8,7 +8,7 @@
 |---|---|---|
 | US-01/02 | Đăng ký bằng email cá nhân (đăng ký xong dùng ngay; xác thực mã 6 số là tùy chọn qua `EMAIL_VERIFICATION=code`), đăng nhập bằng mật khẩu (băm scrypt), phiên đăng nhập 7 ngày, giới hạn đăng nhập sai | Chạy thật |
 | US-03 | Hồ sơ cá nhân: sửa họ tên/khoa/MSSV/SĐT, ẩn SĐT, đổi mật khẩu | Chạy thật |
-| US-04 | AI nhận diện ảnh bìa (tên sách, tác giả, môn học, loại) | Chạy thật khi có `ANTHROPIC_API_KEY` |
+| US-04 | AI nhận diện ảnh bìa (tên sách, tác giả, môn học, loại) | Chạy thật khi có `GEMINI_API_KEY` |
 | US-05 | Đăng, sửa (kể cả đổi ảnh), ẩn/hiện, xóa tài liệu | Chạy thật |
 | US-06/07 | Tìm kiếm, lọc theo hình thức, tình trạng, loại, môn, **điểm hẹn (landmark)**, **giá tối đa**; sắp xếp theo giá hoặc **khoảng cách GPS** | Chạy thật |
 | — | **Trợ lý gợi ý theo đề cương**: dán đề cương/tên môn → gợi ý tài liệu phù hợp (AI trích từ khóa nếu có key, nếu không thì so khớp từ khóa) | Chạy thật |
@@ -29,7 +29,7 @@
 
 - **Email xác thực:** mặc định TẮT (`EMAIL_VERIFICATION` không đặt hoặc `off`): người dùng đăng ký xong được đăng nhập luôn, nên hệ thống **không kiểm tra email có thật hay thuộc về người đăng ký**. Đây là giới hạn của bản demo. Khi cần xác thực thật, đặt `EMAIL_VERIFICATION=code` và tích hợp dịch vụ gửi mail qua API HTTPS (ví dụ Brevo, gói miễn phí 300 email/ngày) tại hàm `issueVerifyCode` trong `server.js`. Lưu ý Render bản miễn phí chặn cổng SMTP (25/465/587), nên không dùng được Gmail SMTP.
 - **Lưu trữ trên Render miễn phí:** ổ đĩa của dịch vụ miễn phí là tạm thời nên CSDL SQLite và ảnh tải lên có thể mất khi dịch vụ khởi động lại hoặc triển khai lại. Tài khoản mẫu và dữ liệu mẫu luôn được tạo lại khi khởi động, còn tài khoản do người dùng đăng ký thì không. Muốn giữ dữ liệu lâu dài cần ổ đĩa bền vững (trả phí) hoặc cơ sở dữ liệu ngoài.
-- **AI:** cần biến môi trường `ANTHROPIC_API_KEY`. Không có key thì nút nhận diện ảnh bị tắt, còn gợi ý theo đề cương chạy bằng so khớp từ khóa. Model mặc định `GEMINI_API_KEY`, đổi bằng `AI_MODEL`.
+- **AI:** cần biến môi trường `GEMINI_API_KEY`. Không có key thì nút nhận diện ảnh bị tắt, còn gợi ý theo đề cương chạy bằng so khớp từ khóa. Model mặc định `GEMINI_API_KEY`, đổi bằng `AI_MODEL`.
 - **GPS:** khoảng cách tính bằng công thức haversine từ vị trí trình duyệt tới tọa độ **ước lượng** của từng điểm hẹn trong `LANDMARKS` (`server.js`). Hãy chỉnh lại tọa độ theo bản đồ thật trước khi demo.
 - **Bảo mật:** token phiên lưu ở `localStorage`; kết nối SSE truyền token qua query string. Phù hợp đồ án/demo, chưa phải cấu hình production (cần HTTPS, cookie HttpOnly, CSRF…).
 - **Thanh toán/giao nhận:** không có; hai bên tự thỏa thuận và gặp trực tiếp.
@@ -48,15 +48,15 @@ Biến môi trường (tùy chọn):
 | Biến | Ý nghĩa | Mặc định |
 |---|---|---|
 | `PORT` | Cổng web | `3000` |
-| `ANTHROPIC_API_KEY` | Bật AI nhận diện ảnh bìa / trích từ khóa | (tắt) |
-| `AI_MODEL` | Model dùng cho AI | `GEMINI_API_KEY` |
+| `GEMINI_API_KEY` | Bật AI nhận diện ảnh bìa / trích từ khóa | (tắt) |
+| `AI_MODEL` | Model dùng cho AI | `gemini-3.5-flash-lite` |
 | `ALLOWED_EMAIL_DOMAINS` | Tên miền email được đăng ký, phân tách bằng dấu phẩy (`*` = mọi email) | `*` (mọi email cá nhân) |
 | `DEMO_MODE` | `false` để ẩn mã xác thực và danh sách tài khoản demo (kể cả admin) | `true` (trừ khi `NODE_ENV=production`) |
 | `EMAIL_VERIFICATION` | `code` để bắt buộc xác thực email bằng mã 6 số; mặc định `off` (đăng ký xong dùng ngay) | `off` |
 | `SHOW_DEMO_ACCOUNTS` | `true` để hiện nút điền nhanh tài khoản sinh viên mẫu ở production (không liệt kê admin) | `false` |
 | `DEMO_PASSWORD` | Mật khẩu của các tài khoản mẫu khi tạo CSDL mới. **Nên đổi** khi triển khai công khai vì mật khẩu mặc định có trong mã nguồn | |
 
-Ví dụ (Windows PowerShell): `$env:ANTHROPIC_API_KEY="sk-ant-..."; npm start`
+Ví dụ (Windows PowerShell): `$env:GEMINI_API_KEY="sk-ant-..."; npm start`
 
 Nếu `better-sqlite3` báo lỗi build, hãy cập nhật Node.js lên bản LTS mới nhất, xóa `node_modules` và chạy `npm install` lại.
 

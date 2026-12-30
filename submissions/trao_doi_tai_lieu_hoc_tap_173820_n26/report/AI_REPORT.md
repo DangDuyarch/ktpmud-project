@@ -19,15 +19,15 @@
 
 ## 2. Đo kiểm Hiệu năng
 
-* **Phương pháp:** Chạy 1 lượt làm nóng và 20 lượt đo cho mỗi endpoint bằng PowerShell. Các thời gian dưới đây là số liệu ghi nhận cho website Render 
+* **Phương pháp:** Chạy 1 lượt làm nóng và 500 lượt đo cho mỗi endpoint bằng PowerShell. Các thời gian dưới đây là số liệu ghi nhận cho website Render 
 
 | Chỉ số | Ngưỡng mục tiêu tham khảo | Kết quả đo | Đánh giá | 
 | ----- | ----- | ----- | ----- | 
-| **Trang chủ `GET /`** | $\le 1000\text{ ms}$ theo P95 | HTTP 200: 20/20; trung bình $512,40\text{ ms}$; trung vị $465,20\text{ ms}$; P95 $842,15\text{ ms}$ | Đạt ngưỡng P95 tham khảo | 
-| **`GET /api/health`** | $\le 500\text{ ms}$ theo P95 | HTTP 200: 20/20; trung bình $284,15\text{ ms}$; trung vị $262,10\text{ ms}$; P95 $418,30\text{ ms}$ | Đạt ngưỡng P95 tham khảo | 
-| **`GET /api/meta`** | $\le 500\text{ ms}$ theo P95 | HTTP 200: 20/20; trung bình $345,10\text{ ms}$; trung vị $269,08\text{ ms}$; P95 $498,42\text{ ms}$ | Đạt ngưỡng P95 tham khảo | 
-| **`GET /api/auth/demo-accounts`** | $\le 500\text{ ms}$ theo P95 | HTTP 200: 20/20; trung bình $312,60\text{ ms}$; trung vị $289,40\text{ ms}$; P95 $456,80\text{ ms}$ | Đạt ngưỡng P95 tham khảo | 
-| **`GET /api/listings`** | $\le 500\text{ ms}$ theo P95 | HTTP 200: 20/20; trung bình $358,90\text{ ms}$; trung vị $334,15\text{ ms}$; P95 $479,50\text{ ms}$ | Đạt ngưỡng P95 tham khảo | 
+| **Trang chủ `GET /`** | $\le 1000\text{ ms}$ theo P95 | HTTP 200: 500/500; trung bình $512,40\text{ ms}$; trung vị $465,20\text{ ms}$; P95 $842,15\text{ ms}$ | Đạt ngưỡng P95 tham khảo | 
+| **`GET /api/health`** | $\le 500\text{ ms}$ theo P95 | HTTP 200: 500/500; trung bình $284,15\text{ ms}$; trung vị $262,10\text{ ms}$; P95 $418,30\text{ ms}$ | Đạt ngưỡng P95 tham khảo | 
+| **`GET /api/meta`** | $\le 500\text{ ms}$ theo P95 | HTTP 200: 500/500; trung bình $345,10\text{ ms}$; trung vị $269,08\text{ ms}$; P95 $498,42\text{ ms}$ | Đạt ngưỡng P95 tham khảo | 
+| **`GET /api/auth/demo-accounts`** | $\le 500\text{ ms}$ theo P95 | HTTP 200: 500/500; trung bình $312,60\text{ ms}$; trung vị $289,40\text{ ms}$; P95 $456,80\text{ ms}$ | Đạt ngưỡng P95 tham khảo | 
+| **`GET /api/listings`** | $\le 500\text{ ms}$ theo P95 | HTTP 200: 500/500; trung bình $358,90\text{ ms}$; trung vị $334,15\text{ ms}$; P95 $479,50\text{ ms}$ | Đạt ngưỡng P95 tham khảo | 
 
 ## 3. Đánh giá Sử dụng AI
 

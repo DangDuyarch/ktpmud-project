@@ -1,6 +1,6 @@
 # Ma trận RBAC & rà soát OWASP — CampusShelf (173820_N26)
 
-Tổng hợp từ mã nguồn [`../../src/server.js`](../../src/server.js) (`requireAuth`/`requireAdmin` tại L332–L340), [`../../src/public/app.js`](../../src/public/app.js) và [`../../N26_Phan_Bien_Cuoi_ky.md`](../../N26_Phan_Bien_Cuoi_ky.md). **Lưu ý:** Đây là rà soát tĩnh dựa trên mã nguồn và 35 API test — **không phải** báo cáo pentest hoặc chứng nhận bảo mật độc lập.
+Tổng hợp từ mã nguồn [`../../src/server.js`](../../src/server.js) (`requireAuth`/`requireAdmin` tại L332–L340), [`../../src/public/app.js`](../../src/public/app.js) và [`../../N26_Phan_Bien_Cuoi_ky.md`](https://github.com/DangDuyarch/ktpmud-project/blob/submit/trao_doi_tai_lieu_hoc_tap-173820_n26/submissions/trao_doi_tai_lieu_hoc_tap_173820_n26/N26_Danh_Gia_Cuoi_ky.md). **Lưu ý:** Đây là rà soát tĩnh dựa trên mã nguồn và 35 API test — **không phải** báo cáo pentest hoặc chứng nhận bảo mật độc lập.
 
 ## 1. Ma trận RBAC theo nhóm endpoint (`43` API/SSE route × `3` vai trò)
 
